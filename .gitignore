@@ -1,0 +1,41 @@
+# Secretos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.vscode
+CLAUDE.md
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+backend/staticfiles/
+backend/media/
+
+# Node
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+
+# Respaldos de base de datos
+*.dump
+*.sql.gz
+backups/
+
+# Claude Code: skills, ajustes y memoria. No son parte del proyecto
+.claude/
+CLAUDE.local.md
+
+# Sistema y editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
