@@ -20,4 +20,3 @@ Sitio profesional bilingüe donde presento mi trabajo con pocos casos técnicos 
 - [Diseño de referencia](docs/diseno/sitio-profesional.html), con los textos en borrador
 - [Decisiones de arquitectura](docs/decisions/)
 - [Guía de trabajo con Claude Code](docs/guia-claude-code.md)
-- [Skills de terceros](.claude/THIRD_PARTY.md)

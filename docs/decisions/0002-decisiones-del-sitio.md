@@ -43,7 +43,7 @@ El objetivo cambió: el sitio se dirige primero a empresas con equipo de desarro
 | D31 | Estándares de diseño | Base de datos en Notion, con plantillas por parte y relación con cada proyecto | Una página por proyecto | Mantener la consistencia entre proyectos |
 | D32 | Estimación del tiempo | Horas por tarea, con un margen de 25 % o más. El requisito suma sus tareas | Estimar cada requisito | Dejar tiempo para problemas no previstos |
 | D33 | Diseño en el repositorio. **Reemplazada por D34** | Copia del HTML con textos de ejemplo | Copia completa, con los borradores reales | Lo que Git publica una vez queda en el historial |
-| D34 | Versión única del diseño | Un solo HTML en el repositorio, con los textos reales | Dos copias: una de ejemplo y otra privada | Será la base de los textos del sitio final, y reduce el consumo de tokens |
+| D34 | Versión única del diseño. **Reemplazada por D47** | Un solo HTML en el repositorio, con los textos reales | Dos copias: una de ejemplo y otra privada | Será la base de los textos del sitio final, y reduce el consumo de tokens |
 | D35 | Aprobación de requisitos y tareas | (Para las tareas, reemplazada por D44) El autor aprueba a mano. Lo aprobado cambia solo con la etiqueta "Corregido" y un historial. Aprobación es solo la revisión del texto. El Estado de un requisito es solo el avance y se calcula desde sus tareas | Texto invariable, sin correcciones | Mantener la transparencia |
 | D36 | Etapas de un proyecto | Base Etapas en Notion, relacionada con el proyecto y sus tareas. Horas, fechas y avance se calculan | Columna de opciones en el Backlog, con una tabla copiada a mano | Cada dato en un solo lugar, y una base que sirve para cualquier proyecto |
 | D37 | Qué ve un cliente | Una página de seguimiento por cliente. Las bases quedan privadas | Invitarlo a las bases, o un portal externo | Las bases reúnen datos de todos los proyectos |
@@ -56,6 +56,8 @@ El objetivo cambió: el sitio se dirige primero a empresas con equipo de desarro
 | D44 | Qué se aprueba | Solo los requisitos. Una tarea se puede empezar cuando su requisito está aprobado. Reemplaza a D35 en lo que toca a las tareas | Aprobar también cada tarea | "Su aprobacion depende exlusivamente del requisito que dependen. no necesita ese campo" |
 | D45 | Etapa de una tarea | La define su requisito, que se desarrolla íntegramente en una etapa; la tarea la calcula sola | Elegirla o copiarla en cada tarea | Cada etapa entrega requisitos completos (propuesto por Claude) |
 | D46 | Cómo se genera el HTML de cada página | Al compilar con Vite (generación estática); pieza aún no elegida | React sin HTML generado, cambiar de herramienta, generar en servidor | "prefiero la solucion B ya que es muy importante tener previsualizacion al compartir una pagina" |
+| D47 | Los textos se deciden en el sitio y el HTML queda como referencia. Reemplaza a D34 | Los textos se terminan y se deciden en el sitio. El HTML de diseño es solo referencia visual | El HTML como fuente de los textos, o descartarlo | "No voy a seguir con el diseño en html, de ahora en adelante vamos a terminar de complementar y decidir los textos sobre la página misma. Nos sirve como referencia." |
+| D48 | Cómo se centralizan los estilos | Los valores de diseño y las etiquetas HTML generales en `index.css`. Cada pieza lleva sus clases de Tailwind en su componente, sin un CSS propio | Un archivo CSS por componente, o CSS Modules | "mi objetivo es poder tener los estilos de cada clase centralizado. Así si quiero cambiar el estilo por completo, no debo revisar cada archivo" |
 
 ## Patrones
 
@@ -79,7 +81,7 @@ Un patrón se usa solo si resuelve un problema presente. Cada decisión futura a
 - Un dominio `.dev` exige HTTPS en los navegadores. Caddy lo resuelve.
 - La imagen oficial de Umami no permite servirlo bajo una subruta: irá en un subdominio.
 - La autorización de Google Calendar vence a los 7 días si la aplicación queda en modo de prueba. Debe pasar a producción.
-- El HTML del diseño tiene información personal (D34). Lo que entre al primer commit queda en el historial: antes se confirman o se retiran los relatos con la etiqueta "Pendiente: confirmar que puedo contarlo".
+- El HTML del diseño tiene información personal (D34) y entró al primer commit con relatos aún sin confirmar, de modo que quedó en el historial público. Desde D47 es solo referencia: cada relato se confirma al escribirlo en el sitio.
 
 ## Referencias
 
