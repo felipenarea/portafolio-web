@@ -1,0 +1,28 @@
+export type IndexEntry = { id?: string; value: string }
+
+type Props = { label: string; title: string; entries: IndexEntry[] }
+
+// Índice de una página larga: columna fija en computador, plegable en el teléfono.
+export default function PageIndex({ label, title, entries }: Props) {
+  const list = (
+    <ol>
+      {entries.map((entry) => (
+        <li key={entry.id}>
+          <a href={`#${entry.id}`} className="flex min-h-control items-center text-muted-foreground no-underline hover:text-link hover:underline">
+            {entry.value}
+          </a>
+        </li>
+      ))}
+    </ol>
+  )
+
+  return (
+    <nav aria-label={label}>
+      <details className="border-b md:hidden">
+        <summary className="min-h-control cursor-pointer py-4 font-semibold">{title}</summary>
+        {list}
+      </details>
+      <div className="sticky top-24 hidden md:block">{list}</div>
+    </nav>
+  )
+}

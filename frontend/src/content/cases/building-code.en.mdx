@@ -1,0 +1,84 @@
+export const meta = {
+  label: 'Main case',
+  title: 'What if a building code could be executed?',
+  summary: 'A language in Spanish for writing building rules, and an engine that checks them on the 3D model of a house.',
+  context: 'Degree thesis, USM',
+  year: '2024',
+  role: 'All the development',
+  technologies: 'Python, IfcOpenShell, NumPy, Matplotlib',
+}
+
+{/* Draft taken from the HTML design. Edit it here. */}
+
+## Situation
+
+Municipal building departments review plans by hand, and the criteria vary between reviewers. In the most complex projects, approval can take 10 to 12 months.
+
+<Figure
+  src="/images/casos/plano-con-marcas-de-revision.svg"
+  width={1600}
+  height={900}
+  alt="Top view of a house plan, with one wall circled in red and a dashed boundary line"
+  caption="Placeholder image: how an observation is marked by hand on a plan."
+/>
+
+## My role
+
+I did all the development, from requirements to testing. An architect created the test projects and assessed the outputs.
+
+## Constraints
+
+The scope was small houses, in IFC 4 format, and four rules: maximum height, front setback, sky exposure plane and side setback.
+
+## The hard decision
+
+How do you write a rule so that a machine can check it and a person can understand it?
+
+| Option | In favour | Against |
+| --- | --- | --- |
+| A custom language in Spanish (chosen) | The rule is written without knowing how to program | The result depends on someone translating it well |
+| Rules written in Python | [PENDING: advantage] | [PENDING: disadvantage] |
+
+[PENDING: why a custom language]
+
+```reglas title="Side setback rule"
+REGLA:
+  TODO MUROS, PLANO_DESLINDES
+  EN
+    ALTURA_DESDE_TERRENO(MUROS) <= 3.5
+    AND FACHADA_CON_VANO(MUROS) == TRUE
+    AND DISTANCIA_PLANO(MUROS, PLANO_DESLINDES) >= 3
+    OR
+    ALTURA_DESDE_TERRENO(MUROS) <= 3.5
+    AND FACHADA_CON_VANO(MUROS) == FALSE
+    AND DISTANCIA_PLANO(MUROS, PLANO_DESLINDES) >= 1.4
+    ...
+TERMINAR
+```
+
+Excerpt from the side setback rule. A wall up to 3.5 m high sits 3 m from the boundary if it has windows or doors, and 1.4 m if it does not.
+
+## What went wrong
+
+In two of the four projects that did not comply, the engine did not show every element at fault. It detected what touches the limit, not what had already crossed it.
+
+The thesis proposes a new function that identifies everything beyond the limit.
+
+## Result
+
+An architect created eight projects: one that complies and one that does not, for each rule. It correctly told whether the project complied in all eight.
+
+| Rule | Detected it | Showed everything |
+| --- | --- | --- |
+| Maximum height | Yes | Yes |
+| Side setback | Yes | Yes |
+| Front setback | Yes | No |
+| Sky exposure plane | Yes | No |
+
+It is an academic prototype: a single person assessed it, and no municipality used it.
+
+## What I would change today
+
+[PENDING: how I would read the rules today]
+
+[PENDING: what Git would have changed]

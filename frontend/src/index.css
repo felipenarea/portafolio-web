@@ -25,9 +25,24 @@
   --primary-foreground: #ffffff;
   --label-accent: #be2038;
   --input: #948086;
-  --border: #e6dadd;
+  --border: #c9b3b9;
   --destructive: #b3261e;
   --success: #1e6b45;
+
+  /* Bloques de código: aspecto de editor, oscuro en los dos temas */
+  --shiki-background: #1e1e1e;
+  --shiki-foreground: #d4d4d4;
+  --shiki-token-keyword: #569cd6;
+  --shiki-token-function: #dcdcaa;
+  --shiki-token-constant: #b5cea8;
+  --shiki-token-string: #ce9178;
+  --shiki-token-string-expression: #ce9178;
+  --shiki-token-comment: #6a9955;
+  --shiki-token-parameter: #9cdcfe;
+  --shiki-token-punctuation: #d4d4d4;
+  --shiki-token-link: #9cdcfe;
+  --code-bar: #2d2d2d;
+  --code-muted: #a6a6a6;
 
   /* Degradado, igual en los dos temas. Solo en los lugares de D23 y D24 */
   --gradient: linear-gradient(90deg, #5c0d33, #9a1740, #d53b4a);
@@ -63,6 +78,9 @@
 
   --font-sans: 'Figtree Variable', Figtree, sans-serif;
   --font-serif: 'Literata Variable', Literata, serif;
+
+  /* Grosor de las líneas divisorias y bordes (clases border, border-b…) */
+  --default-border-width: 2px;
 
   /* Cuatro tamaños de letra */
   --text-title: clamp(2.25rem, 1.6rem + 2.8vw, 3.5rem);
@@ -113,7 +131,11 @@
   --color-border: var(--border);
   --color-destructive: var(--destructive);
   --color-success: var(--success);
+  --color-code: var(--shiki-background);
+  --color-code-bar: var(--code-bar);
+  --color-code-muted: var(--code-muted);
   --color-on-gradient: #ffffff;
+  --color-gradient-start: #5c0d33;
 
   /* Nombres que usan las piezas de shadcn/ui, sobre los mismos valores */
   --color-card-foreground: var(--foreground);
@@ -132,6 +154,49 @@
 
 @utility bg-wash {
   background-image: var(--wash);
+}
+
+/* Velo tras los encabezados (D24): nace arriba y se disuelve sobre lo que sigue */
+@utility veil {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 calc(50% - 50vw) calc(-1 * --spacing(24));
+    background-image: var(--wash);
+    mask-image: linear-gradient(transparent, #000 65%, transparent);
+    pointer-events: none;
+  }
+}
+
+/* Subrayado animado de la barra y de los botones (D40). Va en el texto del enlace */
+@utility underline-slide {
+  background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 0% 2px;
+  padding-bottom: --spacing(1);
+  transition: background-size 0.2s;
+
+  :is(a, button):hover > & {
+    background-size: 100% 2px;
+  }
+}
+
+/* Numeración de líneas. Shiki envuelve cada línea en <span class="line"> */
+@utility code-lines {
+  counter-reset: line;
+
+  & .line::before {
+    counter-increment: line;
+    content: counter(line);
+    display: inline-block;
+    width: 2.5rem;
+    margin-right: --spacing(4);
+    text-align: right;
+    color: var(--code-muted);
+    user-select: none;
+  }
 }
 
 /* ---------- Etiquetas HTML sin clases ---------- */

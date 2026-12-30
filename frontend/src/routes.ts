@@ -1,0 +1,22 @@
+import { index, route, type RouteConfig } from '@react-router/dev/routes'
+import { langs, pageIds, urlFor, type PageId } from './lib/urls.ts'
+
+// Páginas ya construidas. Las demás usan la provisional.
+const files: Partial<Record<PageId, string>> = {
+  home: 'routes/home.tsx',
+  buildingCodeCase: 'routes/case.tsx',
+}
+
+export default [
+  index('routes/language-redirect.tsx'),
+  ...langs.flatMap((lang) =>
+    pageIds.map((page) =>
+      route(
+        urlFor(page, lang),
+        files[page] ?? 'routes/placeholder.tsx',
+        { id: `${lang}-${page}` },
+      ),
+    ),
+  ),
+  route('*', 'routes/not-found.tsx'),
+] satisfies RouteConfig

@@ -1,0 +1,84 @@
+export const meta = {
+  label: 'Caso principal',
+  title: '¿Y si una norma de construcción se pudiera ejecutar?',
+  summary: 'Un lenguaje en español para escribir normas de construcción, y un motor que las revisa sobre el modelo 3D de una vivienda.',
+  context: 'Trabajo de título, USM',
+  year: '2024',
+  role: 'Todo el desarrollo',
+  technologies: 'Python, IfcOpenShell, NumPy, Matplotlib',
+}
+
+{/* Borrador tomado del diseño en HTML. Edítalo aquí. */}
+
+## Situación
+
+Las direcciones de obras revisan los planos a mano, y los criterios varían entre quienes revisan. En los proyectos más complejos, la aprobación puede tardar de 10 a 12 meses.
+
+<Figure
+  src="/images/casos/plano-con-marcas-de-revision.svg"
+  width={1600}
+  height={900}
+  alt="Plano de una vivienda visto desde arriba, con un muro encerrado en un círculo rojo y una línea de deslinde discontinua"
+  caption="Imagen de prueba: así se marca a mano una observación sobre un plano."
+/>
+
+## Mi rol
+
+Hice todo el desarrollo, de los requisitos a las pruebas. Un arquitecto creó los proyectos de prueba y evaluó las salidas.
+
+## Restricciones
+
+El alcance fue de viviendas menores, en formato IFC 4, y cuatro reglas: altura máxima, antejardín, rasante y distanciamiento.
+
+## La decisión difícil
+
+¿Cómo se escribe una norma para que una máquina la revise y una persona la entienda?
+
+| Opción | A favor | En contra |
+| --- | --- | --- |
+| Un lenguaje propio en español (elegida) | La norma se escribe sin saber programar | El resultado depende de que alguien la traduzca bien |
+| Reglas escritas en Python | [PENDIENTE: ventaja] | [PENDIENTE: desventaja] |
+
+[PENDIENTE: por qué un lenguaje propio]
+
+```reglas title="Regla de distanciamiento"
+REGLA:
+  TODO MUROS, PLANO_DESLINDES
+  EN
+    ALTURA_DESDE_TERRENO(MUROS) <= 3.5
+    AND FACHADA_CON_VANO(MUROS) == TRUE
+    AND DISTANCIA_PLANO(MUROS, PLANO_DESLINDES) >= 3
+    OR
+    ALTURA_DESDE_TERRENO(MUROS) <= 3.5
+    AND FACHADA_CON_VANO(MUROS) == FALSE
+    AND DISTANCIA_PLANO(MUROS, PLANO_DESLINDES) >= 1.4
+    ...
+TERMINAR
+```
+
+Fragmento de la regla de distanciamiento. Un muro de hasta 3,5 m de alto se aleja 3 m del deslinde si tiene ventanas o puertas, y 1,4 m si no las tiene.
+
+## Lo que salió mal
+
+En dos de los cuatro proyectos que incumplían, el motor no mostró todos los elementos culpables. Detectaba lo que toca el límite, no lo que ya lo cruzó.
+
+La memoria propone una función nueva, que identifique todo lo que está más allá del límite.
+
+## Resultado
+
+Un arquitecto creó ocho proyectos: uno que cumple y otro que no, por cada regla. Acertó en los ocho si el proyecto cumplía o no.
+
+| Regla | Lo detectó | Mostró todo |
+| --- | --- | --- |
+| Altura máxima | Sí | Sí |
+| Distanciamiento | Sí | Sí |
+| Antejardín | Sí | No |
+| Rasante | Sí | No |
+
+Es un prototipo académico: lo evaluó una sola persona y no se usó en una municipalidad.
+
+## Qué haría distinto hoy
+
+[PENDIENTE: cómo leería las reglas hoy]
+
+[PENDIENTE: qué habría cambiado con Git]

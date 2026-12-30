@@ -1,0 +1,78 @@
+// Textos en español. en.ts debe tener las mismas claves o la compilación falla.
+export const es = {
+  languageName: 'Español',
+  brand: 'Felipe Narea',
+  pages: {
+    home: 'Inicio',
+    projects: 'Proyectos',
+    buildingCodeCase: 'Lenguaje de normas',
+    stack: 'Stack',
+    experience: 'Trayectoria',
+    howIWork: 'Cómo trabajo',
+    services: 'Servicios',
+    about: 'Sobre mí',
+    contact: 'Contacto',
+    privacy: 'Privacidad',
+  },
+  header: {
+    skip: 'Ir al contenido',
+    menu: 'Menú',
+    nav: 'Principal',
+    language: 'Idioma',
+    useDark: 'Usar tema oscuro',
+    useLight: 'Usar tema claro',
+  },
+  footer: {
+    location: 'Felipe Narea, Santiago de Chile',
+  },
+  contactBand: {
+    title: '¿Conversamos sobre tu proyecto?',
+    action: 'Escríbeme',
+  },
+  home: {
+    title: 'Convierto reglas de negocio complejas en software',
+    lead: 'Ingeniero civil informático en Santiago de Chile. Entiendo el negocio, diseño el sistema y lo construyo.',
+    seeProjects: 'Ver proyectos',
+    downloadCv: 'Descargar CV',
+    mainCase: {
+      figure: '8 de 8',
+      figureLabel: 'proyectos de prueba',
+      label: 'Caso principal',
+      title: '¿Y si una norma de construcción se pudiera ejecutar?',
+      text: 'Un lenguaje en español para escribir normas, y un motor que las revisa. Acertó si cada proyecto cumplía o no. En dos no mostró todos los elementos culpables.',
+      link: 'Leer el caso',
+    },
+    also: {
+      title: 'También',
+      label: 'En construcción',
+      heading: '¿Cómo está hecho este sitio?',
+      text: 'Las decisiones, los patrones y los errores de su construcción.',
+      meta: 'Proyecto personal, 2026. Django, React, PostgreSQL',
+    },
+    business: {
+      title: 'Negocios que he tenido que entender',
+      construction: 'Construcción',
+      constructionText: 'Cuándo una vivienda cumple una norma, y qué elemento la incumple.',
+      retail: 'Retail',
+      finance: 'Finanzas',
+      pending: '[PENDIENTE: qué puedo contar]',
+    },
+    degree: {
+      title: '¿Qué es un ingeniero civil informático?',
+      text: 'Es un título chileno de larga duración. Une ingeniería de software con formación en gestión y procesos de negocio.',
+    },
+    current: {
+      title: 'Actualmente',
+      text: 'Diseño este sitio antes de programarlo con Django y React, dos tecnologías que estoy aprendiendo.',
+      date: 'Diciembre de 2026',
+    },
+  },
+  caseIndex: { label: 'Partes del caso', title: 'En este caso' },
+  caseFacts: {
+    context: 'Contexto',
+    year: 'Año',
+    role: 'Rol',
+    technologies: 'Tecnologías',
+  },
+  notFound: 'Esta página no existe',
+}
