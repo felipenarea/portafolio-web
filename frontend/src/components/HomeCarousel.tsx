@@ -1,7 +1,6 @@
 import { cn } from 'cn'
 import { Pause, Play } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
 import {
   Carousel,
@@ -14,6 +13,7 @@ import {
 import { slides } from '../content/slides.ts'
 import { texts } from '../content/texts.ts'
 import { urlFor, type Lang } from '../lib/urls.ts'
+import FeatureCard from './FeatureCard.tsx'
 import { useAutoplay } from './useAutoplay.ts'
 
 // Las flechas de shadcn/ui se ajustan desde aquí, sin modificarlas (D19): 48 px,
@@ -75,38 +75,17 @@ export default function HomeCarousel({ lang }: { lang: Lang }) {
               // La tarjeta llega al ancho de la cabecera y asoman las vecinas, igual a cada lado.
               className="px-2 md:basis-[min(90%,calc(var(--container-page)-2rem))]"
             >
-              <article className="flex h-full flex-col overflow-hidden rounded-sm border border-border bg-card md:flex-row">
-                {(image || slide.figure) && (
-                  <div className="flex flex-col justify-center md:w-2/5">
-                    {image && (
-                      <img
-                        src={image}
-                        alt={slide.imageAlt}
-                        width={1200}
-                        height={630}
-                        loading={index === 0 ? 'eager' : 'lazy'}
-                        // Al costado del texto, la imagen llena el alto de la tarjeta y se recorta a los lados.
-                        className="h-auto w-full md:min-h-0 md:flex-1 md:object-cover"
-                      />
-                    )}
-                    {slide.figure && (
-                      // La cifra del caso principal es uno de los lugares del degradado (D23).
-                      <div className="flex grow flex-col justify-center bg-brand p-6 text-on-gradient md:px-10">
-                        <p className="font-serif text-title">{slide.figure}</p>
-                        <p>{slide.figureLabel}</p>
-                      </div>
-                    )}
-                  </div>
-                )}
-                <div className="flex flex-col items-start p-6 md:flex-1 md:justify-center md:p-10">
-                  <p className="font-semibold text-label-accent">{slide.label}</p>
-                  <h2 className="mt-2 mb-4">{slide.title}</h2>
-                  <p className="max-w-reading text-reading">{slide.text}</p>
-                  <Link to={urlFor(page, lang)} className="mt-2 inline-flex min-h-control items-center">
-                    {slide.link}
-                  </Link>
-                </div>
-              </article>
+              <FeatureCard
+                label={slide.label}
+                title={slide.title}
+                text={slide.text}
+                link={{ to: urlFor(page, lang), text: slide.link }}
+                figure={slide.figure}
+                figureLabel={slide.figureLabel}
+                image={image}
+                imageAlt={slide.imageAlt}
+                eager={index === 0}
+              />
             </CarouselItem>
           )
         })}

@@ -4,9 +4,9 @@ import CodeBlock from '../components/CodeBlock.tsx'
 import ContactBand from '../components/ContactBand.tsx'
 import Figure from '../components/Figure.tsx'
 import PageIndex from '../components/PageIndex.tsx'
-import { buildingCode } from '../content/cases/cases.ts'
+import { cases } from '../content/cases/cases.ts'
 import { texts } from '../content/texts.ts'
-import { langFromUrl } from '../lib/urls.ts'
+import { langFromUrl, pageFromUrl } from '../lib/urls.ts'
 
 // Cómo se ve cada etiqueta que sale del MDX.
 const mdxStyles: MDXComponents = {
@@ -24,13 +24,15 @@ const mdxStyles: MDXComponents = {
 }
 
 export default function CasePage() {
-  const lang = langFromUrl(useLocation().pathname)
+  const { pathname } = useLocation()
+  const lang = langFromUrl(pathname)
   const { caseFacts, caseIndex } = texts[lang]
-  const { default: Body, meta, tableOfContents } = buildingCode[lang]
+  const { default: Body, meta, tableOfContents } = cases[lang].find((item) => item.meta.page === pageFromUrl(pathname))!
 
   return (
     <article>
       <title>{meta.title}</title>
+      <meta name="description" content={meta.summary} />
 
       <header className="veil mx-auto max-w-reading py-6 md:py-10">
         <p className="font-semibold text-label-accent">{meta.label}</p>

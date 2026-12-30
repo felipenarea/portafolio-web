@@ -13,12 +13,13 @@ const primaryButton =
 
 export default function Home() {
   const lang = langFromUrl(useLocation().pathname)
-  const { brand, home } = texts[lang]
+  const { home } = texts[lang]
   const { intro, business, degree, current } = home
 
   return (
     <div className="mx-auto max-w-reading">
-      <title>{brand}</title>
+      <title>{home.pageTitle}</title>
+      <meta name="description" content={home.lead} />
 
       <div className="veil py-10">
         <h1 className="max-w-[14em]">{home.title}</h1>

@@ -6,6 +6,7 @@ export const en: typeof es = {
   pages: {
     home: 'Home',
     projects: 'Projects',
+    freebreathCase: 'FreeBreath',
     buildingCodeCase: 'Building code language',
     stack: 'Stack',
     experience: 'Career',
@@ -33,7 +34,12 @@ export const en: typeof es = {
     title: 'Shall we talk about your project?',
     action: 'Write to me',
   },
+  projectsPage: {
+    lead: 'A few cases, told in depth. Including what went wrong.',
+    readCase: 'Read the case',
+  },
   home: {
+    pageTitle: 'Felipe Narea · Software engineer',
     title: 'I turn complex business rules into software',
     lead: 'Software engineer in Santiago, Chile. I understand the business, design the system and build it.',
     seeProjects: 'See projects',
