@@ -38,6 +38,16 @@ export const en: typeof es = {
     lead: 'A few cases, told in depth. Including what went wrong.',
     readCase: 'Read the case',
   },
+  stackPage: {
+    lead: 'Each technology, with what I did with it and the project where you can check it.',
+    searchLabel: 'Search for a technology',
+    searchPlaceholder: 'For example, Python',
+    countOne: '1 technology',
+    countMany: '{count} technologies',
+    emptyTitle: 'I did not find that technology',
+    emptyText: 'You searched for “{query}”. Try another name, or look at the full list.',
+    showAll: 'See all',
+  },
   home: {
     pageTitle: 'Felipe Narea · Software engineer',
     title: 'I turn complex business rules into software',

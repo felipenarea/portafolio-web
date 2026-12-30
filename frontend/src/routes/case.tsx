@@ -5,6 +5,7 @@ import ContactBand from '../components/ContactBand.tsx'
 import Figure from '../components/Figure.tsx'
 import PageIndex from '../components/PageIndex.tsx'
 import { cases } from '../content/cases/cases.ts'
+import { technologies } from '../content/technologies.ts'
 import { texts } from '../content/texts.ts'
 import { langFromUrl, pageFromUrl } from '../lib/urls.ts'
 
@@ -28,6 +29,12 @@ export default function CasePage() {
   const lang = langFromUrl(pathname)
   const { caseFacts, caseIndex } = texts[lang]
   const { default: Body, meta, tableOfContents } = cases[lang].find((item) => item.meta.page === pageFromUrl(pathname))!
+  const facts = {
+    context: meta.context,
+    year: meta.year,
+    role: meta.role,
+    technologies: meta.technologies.map((id) => technologies[id].name).join(', '),
+  }
 
   return (
     <article>
@@ -42,7 +49,7 @@ export default function CasePage() {
           {(['context', 'year', 'role', 'technologies'] as const).map((fact) => (
             <div key={fact}>
               <dt className="text-muted-foreground">{caseFacts[fact]}</dt>
-              <dd className="font-semibold">{meta[fact]}</dd>
+              <dd className="font-semibold">{facts[fact]}</dd>
             </div>
           ))}
         </dl>

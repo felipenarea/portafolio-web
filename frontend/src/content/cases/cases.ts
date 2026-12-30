@@ -1,6 +1,7 @@
 import type { MDXContent } from 'mdx/types'
 import type { IndexEntry } from '../../components/PageIndex.tsx'
 import type { Lang } from '../../lib/urls.ts'
+import { isTechnologyId } from '../technologies.ts'
 import type { CaseMeta } from './types.ts'
 
 export type CaseFile = { default: MDXContent; meta: CaseMeta; tableOfContents: IndexEntry[] }
@@ -22,6 +23,20 @@ function fail(message: string): never {
   throw new Error(message)
 }
 
+// Cada tecnología tiene que estar en el catálogo, y los dos idiomas tienen que
+// declarar las mismas, en el mismo orden.
+function checkTechnologies(file: string, content: CaseFile, pair: CaseFile) {
+  const list = content.meta.technologies
+  if (!Array.isArray(list) || list.length === 0) fail(`"technologies" debe ser una lista en ${file}`)
+
+  const unknown = list.find((id) => !isTechnologyId(id))
+  if (unknown) fail(`La tecnología "${unknown}" de ${file} no está en el catálogo`)
+
+  if (String(list) !== String(pair.meta?.technologies)) {
+    fail(`Las tecnologías de ${file} no son las mismas en el otro idioma`)
+  }
+}
+
 // Si falta un dato o un idioma, se lanza un error. Las páginas se generan al
 // compilar, así que la compilación falla y dice qué falta.
 function load(lang: Lang): CaseFile[] {
@@ -35,6 +50,7 @@ function load(lang: Lang): CaseFile[] {
       for (const key of required) {
         if (!content.meta?.[key]) fail(`Falta "${key}" en ${file}`)
       }
+      checkTechnologies(file, content, files[pair])
       return content
     })
     .sort(compareCases)
