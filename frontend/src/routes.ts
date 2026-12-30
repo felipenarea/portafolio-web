@@ -4,7 +4,9 @@ import { langs, pageIds, urlFor, type PageId } from './lib/urls.ts'
 // Páginas ya construidas. Las demás usan la provisional.
 const files: Partial<Record<PageId, string>> = {
   home: 'routes/home.tsx',
+  projects: 'routes/projects.tsx',
   buildingCodeCase: 'routes/case.tsx',
+  freebreathCase: 'routes/case.tsx',
 }
 
 export default [

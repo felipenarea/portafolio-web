@@ -58,7 +58,7 @@ Todas existen en español e inglés. Al cambiar de idioma cambian también boton
 ### Contenido
 
 - **Casos a fondo:** el lenguaje para normativas de construcción (trabajo de título), este sitio y, si se confirma que puede contarse, una migración a la nube que falló.
-- **Fichas breves:** un proyecto universitario de predicción clínica, con crédito al equipo, y trabajos de retail y finanzas.
+- **Sin fichas breves (D53):** el proyecto universitario de predicción clínica, con crédito al equipo, se cuenta como un caso más. Los trabajos de retail y finanzas, solo si se confirma que pueden contarse.
 - **"Actualmente":** bloque corto con fecha y proyectos personales.
 - **Regla de publicación:** ningún trabajo hecho para terceros se publica sin que el autor confirme que se puede. Cambiarle los datos no basta: también se protege el diseño y la regla de negocio.
 - **No se publica:** teléfono, dirección ni documento de identidad. Tampoco logros o certificaciones sin confirmar.

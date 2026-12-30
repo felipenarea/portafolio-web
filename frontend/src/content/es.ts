@@ -6,6 +6,7 @@ export const es = {
     home: 'Inicio',
     projects: 'Proyectos',
     buildingCodeCase: 'Lenguaje de normas',
+    freebreathCase: 'FreeBreath',
     stack: 'Stack',
     experience: 'Trayectoria',
     howIWork: 'Cómo trabajo',
@@ -32,7 +33,12 @@ export const es = {
     title: '¿Conversamos sobre tu proyecto?',
     action: 'Escríbeme',
   },
+  projectsPage: {
+    lead: 'Pocos casos, contados a fondo. También lo que salió mal.',
+    readCase: 'Leer el caso',
+  },
   home: {
+    pageTitle: 'Felipe Narea · Ingeniero civil informático',
     title: 'Convierto reglas de negocio complejas en software',
     lead: 'Ingeniero civil informático en Santiago de Chile. Entiendo el negocio, diseño el sistema y lo construyo.',
     seeProjects: 'Ver proyectos',
