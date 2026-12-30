@@ -43,7 +43,7 @@ Cada sprint termina con su trabajo de computador y de teléfono. El detalle de t
 
 | Página | Contenido |
 |---|---|
-| Inicio | Propuesta de valor, casos destacados, negocios que ha tenido que entender, "Actualmente", CV y contacto. Solo lo más relevante |
+| Inicio | Propuesta de valor, [presentación y carrusel](2026-12-30-presentacion-y-carrusel.md) (D51), negocios que ha tenido que entender, "Actualmente", CV y contacto. Solo lo más relevante |
 | Proyectos y una página por caso | Situación, rol, restricciones, decisión difícil, lo que salió mal, resultado y qué haría distinto. Cada proyecto lista sus tecnologías |
 | Stack | Tarjetas con buscador. Cada una se abre y muestra un resumen y enlaces a sus proyectos. El nivel de uso es opcional |
 | Trayectoria | Empleadores, estudios, certificaciones y CV descargable |
