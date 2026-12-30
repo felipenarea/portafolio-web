@@ -58,6 +58,8 @@ El objetivo cambió: el sitio se dirige primero a empresas con equipo de desarro
 | D46 | Cómo se genera el HTML de cada página | Al compilar con Vite (generación estática); pieza aún no elegida | React sin HTML generado, cambiar de herramienta, generar en servidor | "prefiero la solucion B ya que es muy importante tener previsualizacion al compartir una pagina" |
 | D47 | Los textos se deciden en el sitio y el HTML queda como referencia. Reemplaza a D34 | Los textos se terminan y se deciden en el sitio. El HTML de diseño es solo referencia visual | El HTML como fuente de los textos, o descartarlo | "No voy a seguir con el diseño en html, de ahora en adelante vamos a terminar de complementar y decidir los textos sobre la página misma. Nos sirve como referencia." |
 | D48 | Cómo se centralizan los estilos | Los valores de diseño y las etiquetas HTML generales en `index.css`. Cada pieza lleva sus clases de Tailwind en su componente, sin un CSS propio | Un archivo CSS por componente, o CSS Modules | "mi objetivo es poder tener los estilos de cada clase centralizado. Así si quiero cambiar el estilo por completo, no debo revisar cada archivo" |
+| D49 | Con qué se generan las rutas y el HTML | React Router en su última versión, en modo framework | `vite-react-ssg`, que usa React Router 6 | Versión actual de una librería muy extendida, sin una pieza aparte para generar el HTML (propuesto por Claude) |
+| D50 | Formato de las direcciones | Traducidas en cada idioma bajo `/es/` y `/en/`, en minúsculas, con guion, sin tildes y con `/` final. La raíz lleva al idioma del navegador, y si no a inglés | Las mismas palabras en los dos idiomas | Se entienden al compartirlas y ayudan a los buscadores (propuesto por Claude) |
 
 ## Patrones
 
