@@ -1,0 +1,39 @@
+import type { MDXComponents } from 'mdx/types'
+import { useLocation } from 'react-router'
+import ContactBand from '../components/ContactBand.tsx'
+import Row from '../components/Row.tsx'
+import { about } from '../content/about/about.ts'
+import { texts } from '../content/texts.ts'
+import { langFromUrl } from '../lib/urls.ts'
+
+// Cómo se ve cada etiqueta que sale del MDX.
+const mdxStyles: MDXComponents = {
+  Row,
+  p: (props) => <p className="mt-4 text-reading first:mt-0" {...props} />,
+  a: (props) => <a className="inline-flex min-h-control items-center" {...props} />,
+}
+
+export default function About() {
+  const lang = langFromUrl(useLocation().pathname)
+  const { brand } = texts[lang]
+  const { default: Body, meta } = about[lang]
+
+  return (
+    <article className="mx-auto max-w-reading">
+      <title>{`${meta.title} · ${brand}`}</title>
+      <meta name="description" content={meta.lead} />
+
+      <header className="veil py-10">
+        <h1>{meta.title}</h1>
+        <p className="mt-4 text-reading">{meta.lead}</p>
+      </header>
+
+      {/* relative: el texto queda por encima del velo del encabezado. */}
+      <div className="relative">
+        <Body components={mdxStyles} />
+      </div>
+
+      <ContactBand />
+    </article>
+  )
+}
