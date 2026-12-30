@@ -62,6 +62,7 @@ El objetivo cambió: el sitio se dirige primero a empresas con equipo de desarro
 | D50 | Formato de las direcciones | Traducidas en cada idioma bajo `/es/` y `/en/`, en minúsculas, con guion, sin tildes y con `/` final. La raíz lleva al idioma del navegador, y si no a inglés | Las mismas palabras en los dos idiomas | Se entienden al compartirlas y ayudan a los buscadores (propuesto por Claude) |
 | D51 | Carrusel en Inicio | Carrusel de shadcn/ui en lugar de los bloques "Caso principal" y "También", con avance automático y pausa, también al poner el cursor. Al levantar el dedo vuelve a avanzar a los 7 segundos | Carrusel manual, o los bloques fijos | "que sirva como carta de presentacion de las distintas paginas como trayectoria, servicio, etc. ademas de los proyectos que quiera exponer" |
 | D52 | Columna centrada y carrusel a todo el ancho | Columna de 672 px al centro, 64 px entre secciones, índice plegado desde 1040 px y carrusel al ancho de la ventana desde tablet. Ajusta D22 | La columna de 560 px pegada a la izquierda, con 96 px entre secciones | "Son demasiado grandes los espacios entre elementos en escritorio y tablet" y "la columna deberia estar centrada" |
+| D53 | Todos los proyectos se cuentan a fondo | No hay fichas breves: cada proyecto tiene su página y sus archivos están en una sola carpeta | Casos a fondo y fichas breves | "Solo van a haber proyectos a fondo, no existen fichas breves" |
 
 ## Patrones
 
