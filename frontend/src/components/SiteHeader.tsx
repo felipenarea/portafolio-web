@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 import { texts } from '../content/texts.ts'
 import { langFromUrl, urlFor, type PageId } from '../lib/urls.ts'
@@ -19,6 +19,18 @@ export default function SiteHeader() {
   const open = openedAt === pathname
   const menuButton = useRef<HTMLButtonElement>(null)
 
+  const headerRef = useRef<HTMLElement>(null)
+
+  // Tocar o hacer clic fuera de la cabecera cierra el menú. Solo se escucha mientras está abierto.
+  useEffect(() => {
+    if (!open) return
+    const closeOutside = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) setOpenedAt(null)
+    }
+    document.addEventListener('pointerdown', closeOutside)
+    return () => document.removeEventListener('pointerdown', closeOutside)
+  }, [open])
+
   // Al cerrar con Escape el foco vuelve al botón: si no, queda en un enlace ya oculto.
   const closeMenu = () => {
     if (!open) return
@@ -28,6 +40,7 @@ export default function SiteHeader() {
 
   return (
     <header
+      ref={headerRef}
       className="sticky top-0 z-10 border-b bg-background"
       onKeyDown={(event) => event.key === 'Escape' && closeMenu()}
     >

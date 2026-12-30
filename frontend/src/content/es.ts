@@ -13,6 +13,7 @@ export const es = {
     about: 'Sobre mí',
     contact: 'Contacto',
     privacy: 'Privacidad',
+    terms: 'Términos',
   },
   header: {
     skip: 'Ir al contenido',
@@ -23,6 +24,8 @@ export const es = {
     useLight: 'Usar tema claro',
   },
   footer: {
+    logoAlt: 'Logo alternativo (provisional)',
+    rights: 'Todos los derechos reservados.',
     location: 'Felipe Narea, Santiago de Chile',
   },
   contactBand: {

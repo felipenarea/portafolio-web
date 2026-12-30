@@ -14,6 +14,7 @@ export const pageUrls = {
   about: { es: 'sobre-mi', en: 'about' },
   contact: { es: 'contacto', en: 'contact' },
   privacy: { es: 'privacidad', en: 'privacy' },
+  terms: { es: 'terminos', en: 'terms' },
 } satisfies Record<string, Record<Lang, string>>
 
 export type PageId = keyof typeof pageUrls

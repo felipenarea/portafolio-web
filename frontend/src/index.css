@@ -257,7 +257,8 @@
     outline-offset: 4px;
   }
 
-  .bg-brand :focus-visible {
+  .bg-brand :focus-visible,
+  footer :focus-visible {
     outline-color: #ffffff;
   }
 

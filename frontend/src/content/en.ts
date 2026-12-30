@@ -14,6 +14,7 @@ export const en: typeof es = {
     about: 'About me',
     contact: 'Contact',
     privacy: 'Privacy',
+    terms: 'Terms',
   },
   header: {
     skip: 'Skip to content',
@@ -24,6 +25,8 @@ export const en: typeof es = {
     useLight: 'Use light theme',
   },
   footer: {
+    logoAlt: 'Alternative logo (placeholder)',
+    rights: 'All rights reserved.',
     location: 'Felipe Narea, Santiago, Chile',
   },
   contactBand: {
