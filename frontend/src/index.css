@@ -1,111 +1,259 @@
+/*
+ * Valores de diseño del sitio. Fuente única (D17, D48).
+ * Las etiquetas HTML generales se estilizan aquí; cada pieza, en su componente.
+ */
+/* Fuentes servidas desde el propio sitio: Figtree (texto) y Literata (títulos) */
+@import '@fontsource-variable/figtree';
+@import '@fontsource-variable/literata/opsz.css';
+@import 'tailwindcss';
+
+/* El tema oscuro se activa con la clase .dark, no con la preferencia del sistema (D18) */
+@custom-variant dark (&:is(.dark *));
+
+/* ---------- Colores: paleta Vino a coral (D21) ---------- */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  color-scheme: light;
+  --background: #ffffff;
+  --card: #faf6f7;
+  --foreground: #11283a;
+  --muted-foreground: #6c575d;
+  --link: #891847;
+  --link-hover: #5c0d33;
+  --ring: #891847;
+  --primary: #123f5c;
+  --primary-hover: #0c2d43;
+  --primary-foreground: #ffffff;
+  --label-accent: #be2038;
+  --input: #948086;
+  --border: #c9b3b9;
+  --destructive: #b3261e;
+  --success: #1e6b45;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  /* Bloques de código: aspecto de editor, oscuro en los dos temas */
+  --shiki-background: #1e1e1e;
+  --shiki-foreground: #d4d4d4;
+  --shiki-token-keyword: #569cd6;
+  --shiki-token-function: #dcdcaa;
+  --shiki-token-constant: #b5cea8;
+  --shiki-token-string: #ce9178;
+  --shiki-token-string-expression: #ce9178;
+  --shiki-token-comment: #6a9955;
+  --shiki-token-parameter: #9cdcfe;
+  --shiki-token-punctuation: #d4d4d4;
+  --shiki-token-link: #9cdcfe;
+  --code-bar: #2d2d2d;
+  --code-muted: #a6a6a6;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* Degradado, igual en los dos temas. Solo en los lugares de D23 y D24 */
+  --gradient: linear-gradient(90deg, #5c0d33, #9a1740, #d53b4a);
+  --wash: linear-gradient(90deg, rgb(92 13 51 / 0.07), rgb(154 23 64 / 0.1), rgb(213 59 74 / 0.13));
+}
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
+.dark {
+  color-scheme: dark;
+  --background: #211016;
+  --card: #381f27;
+  --foreground: #f4f4f3;
+  --muted-foreground: #b8c1c9;
+  --link: #fba9bf;
+  --link-hover: #fdd0db;
+  --ring: #fba9bf;
+  --primary: #ac2b4d;
+  --primary-hover: #bc3759;
+  --primary-foreground: #ffffff;
+  --label-accent: #feaaa9;
+  --input: #937880;
+  --border: #4d323b;
+  --destructive: #ffb4a8;
+  --success: #8fd6ae;
+  --wash: linear-gradient(90deg, rgb(92 13 51 / 0.5), rgb(154 23 64 / 0.4), rgb(213 59 74 / 0.28));
+}
+
+/* ---------- Escalas (D22). "initial" borra las de Tailwind ---------- */
+@theme {
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --breakpoint-*: initial;
+
+  --font-sans: 'Figtree Variable', Figtree, sans-serif;
+  --font-serif: 'Literata Variable', Literata, serif;
+
+  /* Grosor de las líneas divisorias y bordes (clases border, border-b…) */
+  --default-border-width: 2px;
+
+  /* Cuatro tamaños de letra */
+  --text-title: clamp(2.25rem, 1.6rem + 2.8vw, 3.5rem);
+  --text-title--line-height: 1.1;
+  --text-subtitle: clamp(1.5rem, 1.35rem + 0.6vw, 1.75rem);
+  --text-subtitle--line-height: 1.25;
+  --text-reading: 1.125rem;
+  --text-reading--line-height: 1.65;
+  --text-ui: 1rem;
+  --text-ui--line-height: 1.5;
+  --tracking-title: -0.01em;
+
+  /* Espacios: se usa la escala de Tailwind (1 = 4 px).
+     Solo 1, 2, 4, 6, 10, 16 y 24, que son 4, 8, 16, 24, 40, 64 y 96 px. */
+  --spacing: 0.25rem;
+  --spacing-control: 48px;
+
+  /* Radio base de 4 px. El radio completo es rounded-full, solo en botones */
+  --radius-sm: 4px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
+
+  /* Anchos */
+  --container-reading: 560px;
+  --container-page: 1120px;
+
+  /* Una columna como base. El índice se despliega sobre 800 px y el menú sobre 1040 */
+  --breakpoint-sm: 601px;
+  --breakpoint-md: 801px;
+  --breakpoint-lg: 1041px;
+}
+
+/* ---------- Nombres que crean clases: bg-primary, text-link... ---------- */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-link: var(--link);
+  --color-link-hover: var(--link-hover);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-label-accent: var(--label-accent);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-code: var(--shiki-background);
+  --color-code-bar: var(--code-bar);
+  --color-code-muted: var(--code-muted);
+  --color-on-gradient: #ffffff;
+  --color-gradient-start: #5c0d33;
+
+  /* Nombres que usan las piezas de shadcn/ui, sobre los mismos valores */
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--background);
+  --color-popover-foreground: var(--foreground);
+  --color-muted: var(--card);
+  --color-secondary: var(--card);
+  --color-secondary-foreground: var(--foreground);
+  --color-accent: var(--card);
+  --color-accent-foreground: var(--foreground);
+}
+
+@utility bg-brand {
+  background-image: var(--gradient);
+}
+
+@utility bg-wash {
+  background-image: var(--wash);
+}
+
+/* Velo tras los encabezados (D24): nace arriba y se disuelve sobre lo que sigue */
+@utility veil {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 calc(50% - 50vw) calc(-1 * --spacing(24));
+    background-image: var(--wash);
+    mask-image: linear-gradient(transparent, #000 65%, transparent);
+    pointer-events: none;
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+/* Subrayado animado de la barra y de los botones (D40). Va en el texto del enlace */
+@utility underline-slide {
+  background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 0% 2px;
+  padding-bottom: --spacing(1);
+  transition: background-size 0.2s;
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+  :is(a, button):hover > & {
+    background-size: 100% 2px;
   }
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
+/* Numeración de líneas. Shiki envuelve cada línea en <span class="line"> */
+@utility code-lines {
+  counter-reset: line;
 
-body {
-  margin: 0;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+  & .line::before {
+    counter-increment: line;
+    content: counter(line);
+    display: inline-block;
+    width: 2.5rem;
+    margin-right: --spacing(4);
+    text-align: right;
+    color: var(--code-muted);
+    user-select: none;
   }
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
+
+/* ---------- Etiquetas HTML sin clases ---------- */
+@layer base {
+  * {
+    min-width: 0;
+    @apply border-border;
   }
-}
-p {
-  margin: 0;
-}
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
+  body {
+    @apply bg-background font-sans text-ui text-foreground;
+  }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+  h1 {
+    @apply font-serif text-title tracking-title text-balance;
+  }
+
+  h2 {
+    @apply font-serif text-subtitle font-medium text-balance;
+  }
+
+  h3 {
+    @apply text-reading leading-normal font-semibold;
+  }
+
+  /* Enlace: color más intenso al pasar, subrayado más grueso al presionar */
+  a {
+    @apply font-semibold text-link underline underline-offset-4;
+  }
+
+  a:hover {
+    @apply text-link-hover;
+  }
+
+  a:active {
+    @apply text-link-hover;
+    text-decoration-thickness: 3px;
+  }
+
+  /* Foco visible con teclado. Sobre el degradado completo, blanco */
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 4px;
+  }
+
+  .bg-brand :focus-visible {
+    outline-color: #ffffff;
+  }
+
+  /* Con movimiento reducido no se anima nada */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }

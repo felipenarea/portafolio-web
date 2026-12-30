@@ -157,7 +157,7 @@ Tabla `contact_message`:
 
 ## Interfaz
 
-Dirección visual elegida: **Argumento**, en tema claro y oscuro (D20), con la paleta Vino a coral (D21), una escala cerrada de medidas (D22), el degradado en tres lugares (D23) y una versión sutil que acompaña la lectura (D24). Se ve en el [HTML de referencia](../diseno/sitio-profesional.html). Es la única versión del diseño, y sus textos son la base del contenido final (D34). El detalle de cada pieza está en [Diseño del sitio](https://app.notion.com/p/43449b9595e181b1bafac2b380c1f68a).
+Dirección visual elegida: **Argumento**, en tema claro y oscuro (D20), con la paleta Vino a coral (D21), una escala cerrada de medidas (D22), el degradado en tres lugares (D23) y una versión sutil que acompaña la lectura (D24). Se ve en el [HTML de referencia](../diseno/sitio-profesional.html). Es solo referencia visual: los textos se terminan y se deciden en el sitio (D47). El detalle de cada pieza está en [Diseño del sitio](https://app.notion.com/p/43449b9595e181b1bafac2b380c1f68a).
 
 | Vista | Cargando | Vacío | Error | Con datos |
 |---|---|---|---|---|
@@ -195,7 +195,7 @@ Dirección visual elegida: **Argumento**, en tema claro y oscuro (D20), con la p
 
 ## Pendientes del autor
 
-1. Confirmar que la migración, el conciliador y el relato del desacuerdo se pueden publicar. Antes del primer commit: los dos relatos están en el HTML del diseño.
+1. Confirmar que la migración, el conciliador y el relato del desacuerdo se pueden publicar. Se confirma al escribir cada relato en el sitio (D47). El HTML del diseño ya tiene estos relatos como borrador.
 2. Confirmar que el código del trabajo de título se puede publicar. La memoria y el código ya están ubicados.
 3. Comprobar que el dominio esté libre.
 4. Escribir con sus palabras los motivos que siguen pendientes en los documentos de decisión de Notion.

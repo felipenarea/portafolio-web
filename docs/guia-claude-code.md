@@ -2,7 +2,7 @@
 
 Referencia rápida de las herramientas. El tutorial, con la teoría, los motivos y un ejemplo completo, está en Notion: [Cómo trabajar con Claude en este proyecto](https://app.notion.com/p/43449b9595e181a19247cb30d21fd663).
 
-**El acuerdo:** tú programas y decides. Claude enseña, da pistas, revisa y hace lo repetitivo. El reparto exacto está en la skill [`mentor`](../.claude/skills/mentor/SKILL.md).
+**El acuerdo:** tú programas y decides. Claude enseña, da pistas, revisa y hace lo repetitivo. El reparto exacto está en la skill `mentor`, en `.claude/skills/`, que no se versiona.
 
 ## 1. La idea que explica casi todo
 
@@ -52,7 +52,7 @@ Además usas `flujo-notion`, una skill personal que vale para todos tus proyecto
 
 Claude las activa según lo que pidas. También puedes llamarlas por su nombre, por ejemplo `/feature-planner formulario de contacto`.
 
-Las propias (`mentor`, `documentar-decisiones`, `despliegue`, `feature-planner`, `django-postgres-backend` y `frontend-design-system`) mandan sobre las demás. El estilo de respuesta Learning también está activo en el proyecto. El origen y la versión de las externas están en [THIRD_PARTY.md](../.claude/THIRD_PARTY.md).
+Las propias (`mentor`, `documentar-decisiones`, `despliegue`, `feature-planner`, `django-postgres-backend` y `frontend-design-system`) mandan sobre las demás. El estilo de respuesta Learning también está activo en el proyecto. El origen y la versión de las externas están en `.claude/THIRD_PARTY.md`, que no se versiona.
 
 ## 3. El ciclo de trabajo
 
