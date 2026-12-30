@@ -30,7 +30,7 @@ export default function FeatureCard({ label, title, text, link, figure, figureLa
             />
           )}
           {figure && (
-            // La cifra del caso principal es uno de los lugares del degradado (D23).
+            // La cifra de una tarjeta de caso es uno de los lugares del degradado (D23, D54).
             <div className="flex grow flex-col justify-center bg-brand p-6 text-on-gradient md:px-10">
               <p className="font-serif text-title">{figure}</p>
               <p>{figureLabel}</p>
