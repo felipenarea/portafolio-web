@@ -27,6 +27,8 @@ const shikiOptions = {
 }
 
 export default defineConfig({
+  // Lee los alias "@/…" de tsconfig.
+  resolve: { tsconfigPaths: true },
   devtools: {
     // Remove this `apply` property to enable devtools for build as well
     apply: 'serve',

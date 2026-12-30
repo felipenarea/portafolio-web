@@ -9,7 +9,7 @@ export default function Placeholder() {
   const title = pages[pageFromUrl(pathname) ?? 'home']
 
   return (
-    <div className="py-16">
+    <div className="mx-auto max-w-reading py-10">
       <title>{title}</title>
       <h1>{title}</h1>
     </div>

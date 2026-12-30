@@ -6,7 +6,7 @@ export default function NotFound() {
   const { notFound } = texts[langFromUrl(useLocation().pathname)]
 
   return (
-    <div className="py-16">
+    <div className="mx-auto max-w-reading py-10">
       <title>{notFound}</title>
       <h1>{notFound}</h1>
     </div>

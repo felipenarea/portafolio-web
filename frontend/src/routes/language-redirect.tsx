@@ -22,7 +22,7 @@ export default function LanguageRedirect() {
 
   // Sin JavaScript quedan los dos enlaces.
   return (
-    <div className="py-16">
+    <div className="mx-auto max-w-reading py-10">
       <title>{texts.en.brand}</title>
       <ul>
         {langs.map((lang) => (

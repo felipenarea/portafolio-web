@@ -19,4 +19,12 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  {
+    // Código copiado de shadcn/ui: no se modifica (D19), así que no se le exigen estas reglas.
+    files: ['src/components/ui/**'],
+    rules: {
+      'react-hooks/set-state-in-effect': 'off',
+      'react-refresh/only-export-components': 'off',
+    },
+  },
 ])

@@ -18,7 +18,8 @@ export default function LanguageSwitch() {
             aria-current={lang === current ? 'true' : undefined}
             className="inline-flex min-h-control min-w-control items-center justify-center text-foreground no-underline aria-current:text-link aria-current:underline"
           >
-            {lang.toUpperCase()}
+            {/* El idioma actual ya va subrayado: solo el otro se anima. */}
+            <span className={lang === current ? undefined : 'underline-slide'}>{lang.toUpperCase()}</span>
           </Link>
         </li>
       ))}

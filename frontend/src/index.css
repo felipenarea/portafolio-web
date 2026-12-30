@@ -105,10 +105,11 @@
   --radius-xl: 4px;
 
   /* Anchos */
-  --container-reading: 560px;
+  /* La columna centrada de cada página, y el ancho máximo del texto */
+  --container-reading: 672px;
   --container-page: 1120px;
 
-  /* Una columna como base. El índice se despliega sobre 800 px y el menú sobre 1040 */
+  /* Una columna como base. El índice y el menú se despliegan sobre 1040 px */
   --breakpoint-sm: 601px;
   --breakpoint-md: 801px;
   --breakpoint-lg: 1041px;
@@ -178,8 +179,23 @@
   padding-bottom: --spacing(1);
   transition: background-size 0.2s;
 
-  :is(a, button):hover > & {
+  :is(a, button):hover & {
     background-size: 100% 2px;
+  }
+}
+
+/* Ancho del texto más largo entre los dos idiomas (StableLabel) */
+@utility stable-width {
+  display: inline-grid;
+
+  & > *,
+  &::after {
+    grid-area: 1 / 1;
+  }
+
+  &::after {
+    content: attr(data-other);
+    visibility: hidden;
   }
 }
 
@@ -242,7 +258,8 @@
     outline-offset: 4px;
   }
 
-  .bg-brand :focus-visible {
+  .bg-brand :focus-visible,
+  footer :focus-visible {
     outline-color: #ffffff;
   }
 
