@@ -133,5 +133,11 @@ export const es = {
     role: 'Rol',
     technologies: 'Tecnologías',
   },
-  notFound: 'Esta página no existe',
+  notFoundPage: {
+    label: 'Error 404',
+    title: 'Esta página no existe',
+    lead: 'Puede que la dirección haya cambiado o esté mal escrita.',
+    home: 'Ir a Inicio',
+    projects: 'Ver proyectos',
+  },
 }
