@@ -32,7 +32,7 @@ export default function CasePage() {
     <article>
       <title>{meta.title}</title>
 
-      <header className="veil py-6 md:py-10">
+      <header className="veil mx-auto max-w-reading py-6 md:py-10">
         <p className="font-semibold text-label-accent">{meta.label}</p>
         <h1 className="mt-2 max-w-[15em]">{meta.title}</h1>
         <p className="mt-4 max-w-reading text-reading">{meta.summary}</p>
@@ -46,14 +46,16 @@ export default function CasePage() {
         </dl>
       </header>
 
-      <div className="mt-10 grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] md:gap-10">
+      <div className="mx-auto mt-10 grid max-w-reading gap-10 lg:max-w-none lg:grid-cols-[minmax(0,1fr)_minmax(0,var(--container-reading))_minmax(0,1fr)]">
         <PageIndex label={caseIndex.label} title={caseIndex.title} entries={tableOfContents} />
         <div>
           <Body components={mdxStyles} />
         </div>
       </div>
 
-      <ContactBand />
+      <div className="mx-auto max-w-reading">
+        <ContactBand />
+      </div>
     </article>
   )
 }

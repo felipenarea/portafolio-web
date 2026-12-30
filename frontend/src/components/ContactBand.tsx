@@ -8,7 +8,7 @@ export default function ContactBand() {
   const { contactBand } = texts[lang]
 
   return (
-    <div className="my-16 flex flex-wrap items-center justify-between gap-4 rounded-sm bg-brand p-6 text-on-gradient md:my-24 md:p-10">
+    <div className="my-16 flex flex-wrap items-center justify-between gap-4 rounded-sm bg-brand p-6 text-on-gradient md:p-10">
       <h2>{contactBand.title}</h2>
       <Link
         to={urlFor('contact', lang)}

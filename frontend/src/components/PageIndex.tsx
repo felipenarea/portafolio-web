@@ -2,7 +2,7 @@ export type IndexEntry = { id?: string; value: string }
 
 type Props = { label: string; title: string; entries: IndexEntry[] }
 
-// Índice de una página larga: columna fija en computador, plegable en el teléfono.
+// Índice de una página larga: columna fija en computador, plegable en teléfono y tablet.
 export default function PageIndex({ label, title, entries }: Props) {
   const list = (
     <ol>
@@ -18,11 +18,11 @@ export default function PageIndex({ label, title, entries }: Props) {
 
   return (
     <nav aria-label={label}>
-      <details className="border-b md:hidden">
+      <details className="border-b lg:hidden">
         <summary className="min-h-control cursor-pointer py-4 font-semibold">{title}</summary>
         {list}
       </details>
-      <div className="sticky top-24 hidden md:block">{list}</div>
+      <div className="sticky top-24 hidden lg:block">{list}</div>
     </nav>
   )
 }
