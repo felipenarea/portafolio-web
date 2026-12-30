@@ -133,5 +133,11 @@ export const en: typeof es = {
     role: 'Role',
     technologies: 'Technologies',
   },
-  notFound: 'This page does not exist',
+  notFoundPage: {
+    label: 'Error 404',
+    title: 'This page does not exist',
+    lead: 'The address may have changed or be misspelled.',
+    home: 'Go to Home',
+    projects: 'See projects',
+  },
 }
