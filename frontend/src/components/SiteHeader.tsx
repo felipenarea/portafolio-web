@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 import { texts } from '../content/texts.ts'
 import { langFromUrl, urlFor, type PageId } from '../lib/urls.ts'
 import LanguageSwitch from './LanguageSwitch.tsx'
+import StableLabel from './StableLabel.tsx'
 import ThemeToggle from './ThemeToggle.tsx'
 
 const menuPages: PageId[] = ['projects', 'stack', 'experience', 'howIWork', 'services', 'about']
@@ -11,31 +12,41 @@ export default function SiteHeader() {
   const { pathname } = useLocation()
   const lang = langFromUrl(pathname)
   const { brand, header, pages } = texts[lang]
+  const other = texts[lang === 'es' ? 'en' : 'es']
 
   // Se guarda en qué dirección se abrió: al cambiar de página, el menú se cierra solo.
   const [openedAt, setOpenedAt] = useState<string | null>(null)
   const open = openedAt === pathname
+  const menuButton = useRef<HTMLButtonElement>(null)
+
+  // Al cerrar con Escape el foco vuelve al botón: si no, queda en un enlace ya oculto.
+  const closeMenu = () => {
+    if (!open) return
+    setOpenedAt(null)
+    menuButton.current?.focus()
+  }
 
   return (
     <header
       className="sticky top-0 z-10 border-b bg-background"
-      onKeyDown={(event) => event.key === 'Escape' && setOpenedAt(null)}
+      onKeyDown={(event) => event.key === 'Escape' && closeMenu()}
     >
       <a href="#content" className="sr-only focus:not-sr-only focus:block focus:p-4">
         {header.skip}
       </a>
       <div className="mx-auto flex max-w-page flex-wrap items-center gap-x-4 px-6 py-4">
         <Link to={urlFor('home', lang)} className="mr-auto inline-flex min-h-control items-center text-foreground no-underline">
-          {brand}
+          <StableLabel text={brand} other={other.brand} />
         </Link>
         <button
+          ref={menuButton}
           type="button"
           aria-expanded={open}
           aria-controls="menu"
           onClick={() => setOpenedAt(open ? null : pathname)}
           className="min-h-control cursor-pointer rounded-full border border-input px-4 font-semibold hover:bg-card lg:hidden"
         >
-          {header.menu}
+          <StableLabel text={header.menu} other={other.header.menu} />
         </button>
         <nav
           id="menu"
@@ -49,7 +60,7 @@ export default function SiteHeader() {
                   to={urlFor(page, lang)}
                   className="flex min-h-control items-center text-foreground no-underline aria-[current=page]:text-link"
                 >
-                  <span className="underline-slide">{pages[page]}</span>
+                  <StableLabel text={pages[page]} other={other.pages[page]} />
                 </NavLink>
               </li>
             ))}
@@ -62,7 +73,7 @@ export default function SiteHeader() {
             to={urlFor('contact', lang)}
             className="inline-flex min-h-control items-center justify-center rounded-full bg-primary px-6 text-primary-foreground no-underline hover:bg-primary-hover hover:text-primary-foreground"
           >
-            <span className="underline-slide">{pages.contact}</span>
+            <StableLabel text={pages.contact} other={other.pages.contact} />
           </Link>
         </nav>
       </div>
