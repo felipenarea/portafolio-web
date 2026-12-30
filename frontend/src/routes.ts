@@ -5,6 +5,7 @@ import { langs, pageIds, urlFor, type PageId } from './lib/urls.ts'
 const files: Partial<Record<PageId, string>> = {
   home: 'routes/home.tsx',
   projects: 'routes/projects.tsx',
+  stack: 'routes/stack.tsx',
   buildingCodeCase: 'routes/case.tsx',
   freebreathCase: 'routes/case.tsx',
 }

@@ -37,6 +37,16 @@ export const es = {
     lead: 'Pocos casos, contados a fondo. También lo que salió mal.',
     readCase: 'Leer el caso',
   },
+  stackPage: {
+    lead: 'Cada tecnología, con lo que hice con ella y el proyecto donde puedes comprobarlo.',
+    searchLabel: 'Buscar una tecnología',
+    searchPlaceholder: 'Por ejemplo, Python',
+    countOne: '1 tecnología',
+    countMany: '{count} tecnologías',
+    emptyTitle: 'No encontré esa tecnología',
+    emptyText: 'Buscaste «{query}». Prueba con otro nombre, o mira la lista completa.',
+    showAll: 'Ver todas',
+  },
   home: {
     pageTitle: 'Felipe Narea · Ingeniero civil informático',
     title: 'Convierto reglas de negocio complejas en software',
