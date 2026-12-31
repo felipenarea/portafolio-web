@@ -14,7 +14,7 @@ export default function Projects() {
     <>
       <Seo title={`${pages.projects} · ${brand}`} description={projectsPage.lead} />
 
-      <header className="veil mx-auto max-w-reading py-10">
+      <header className="veil mx-auto max-w-reading py-10 min-[1200px]:net-header">
         <h1>{pages.projects}</h1>
         <p className="mt-4 text-reading">{projectsPage.lead}</p>
       </header>

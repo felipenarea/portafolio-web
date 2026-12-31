@@ -24,7 +24,7 @@ export default function About() {
       <Seo title={`${meta.title} · ${brand}`} description={meta.lead} />
 
       {/* En columna el símbolo queda arriba del título; desde md, a su derecha. */}
-      <header className="veil flex flex-col-reverse items-start gap-4 py-10 md:flex-row md:items-center md:justify-between md:gap-10">
+      <header className="veil flex flex-col-reverse items-start gap-4 py-10 md:flex-row md:items-center md:justify-between md:gap-10 min-[1200px]:net-header">
         <div>
           <h1>{meta.title}</h1>
           <p className="mt-4 text-reading">{meta.lead}</p>

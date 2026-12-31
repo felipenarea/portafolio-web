@@ -8,7 +8,7 @@ export default function NotFound() {
   const { brand, notFoundPage } = texts[lang]
 
   return (
-    <div className="mx-auto max-w-reading py-16">
+    <div className="mx-auto max-w-reading py-16 min-[1200px]:net-header">
       <title>{`${notFoundPage.title} · ${brand}`}</title>
       <p className="font-semibold text-label-accent">{notFoundPage.label}</p>
       <h1 className="mt-2">{notFoundPage.title}</h1>

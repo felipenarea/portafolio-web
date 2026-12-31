@@ -24,7 +24,7 @@ export default function Services() {
     <article>
       <Seo title={meta.pageTitle} description={meta.lead} />
 
-      <header className="veil mx-auto max-w-reading py-10">
+      <header className="veil mx-auto max-w-reading py-10 min-[1200px]:net-header">
         <h1>{meta.title}</h1>
         <p className="mt-4 text-reading">{meta.lead}</p>
         <div className="mt-6 flex flex-wrap items-center gap-6">

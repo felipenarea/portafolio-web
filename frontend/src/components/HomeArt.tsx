@@ -197,7 +197,7 @@ export function NetworkBackground() {
     <svg
       aria-hidden="true"
       viewBox="0 0 1232 480"
-      className="pointer-events-none absolute top-1/2 left-1/2 -z-10 hidden h-auto w-[min(1232px,calc(100vw-(--spacing(6))))] max-w-none -translate-x-1/2 -translate-y-1/2 text-link min-[1200px]:block print:hidden"
+      className="pointer-events-none absolute top-1/2 left-1/2 -z-10 hidden h-auto w-[min(1232px,calc(100vw-(--spacing(6))))] max-w-none -translate-x-1/2 -translate-y-1/2 text-link [view-transition-name:network] min-[1200px]:block print:hidden"
     >
       {/* La petición va por arriba y, medio ciclo después, vuelve la respuesta. */}
       <Bridge d={request} wait={0} />
