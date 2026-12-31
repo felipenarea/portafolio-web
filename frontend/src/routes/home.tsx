@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router'
 import ContactBand from '../components/ContactBand.tsx'
 import HomeCarousel from '../components/HomeCarousel.tsx'
+import { cv } from '../content/cv.ts'
 import { texts } from '../content/texts.ts'
 import { langFromUrl, urlFor } from '../lib/urls.ts'
 
@@ -28,9 +29,15 @@ export default function Home() {
           <Link to={urlFor('projects', lang)} className={primaryButton}>
             <span className="underline-slide">{home.seeProjects}</span>
           </Link>
-          <Link to={urlFor('experience', lang)} className={textLink}>
-            {home.downloadCv}
-          </Link>
+          {cv[lang] ? (
+            <a href={cv[lang]} download className={textLink}>
+              {home.downloadCv}
+            </a>
+          ) : (
+            <Link to={urlFor('experience', lang)} className={textLink}>
+              {home.downloadCv}
+            </Link>
+          )}
         </div>
       </div>
 

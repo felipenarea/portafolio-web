@@ -124,6 +124,8 @@
   --breakpoint-sm: 601px;
   --breakpoint-md: 801px;
   --breakpoint-lg: 1041px;
+  /* Desde aquí la cabecera usa todo el ancho y cabe el logo con nombre. */
+  --breakpoint-xl: 1200px;
 }
 
 /* ---------- Nombres que crean clases: bg-primary, text-link... ---------- */

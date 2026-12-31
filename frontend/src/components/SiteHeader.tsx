@@ -8,11 +8,20 @@ import ThemeToggle from './ThemeToggle.tsx'
 
 const menuPages: PageId[] = ['projects', 'stack', 'experience', 'howIWork', 'services', 'about']
 
+// Una imagen por tema. CSS muestra la que corresponde.
+const logos = [
+  { theme: 'claro', width: 745, className: 'dark:hidden' },
+  { theme: 'oscuro', width: 713, className: 'hidden dark:block' },
+]
+const logoHover = 'origin-left group-hover:scale-105 group-focus-visible:scale-105 motion-safe:transition-transform motion-safe:duration-300'
+
 export default function SiteHeader() {
   const { pathname } = useLocation()
   const lang = langFromUrl(pathname)
   const { brand, header, pages } = texts[lang]
   const other = texts[lang === 'es' ? 'en' : 'es']
+  // Los logos con texto tienen una copia en inglés.
+  const logoLang = lang === 'en' ? '-en' : ''
 
   // Se guarda en qué dirección se abrió: al cambiar de página, el menú se cierra solo.
   const [openedAt, setOpenedAt] = useState<string | null>(null)
@@ -47,10 +56,23 @@ export default function SiteHeader() {
       <a href="#content" className="sr-only focus:not-sr-only focus:block focus:p-4">
         {header.skip}
       </a>
-      <div className="mx-auto flex max-w-page flex-wrap items-center gap-x-4 px-6 py-4">
-        <Link to={urlFor('home', lang)} className="mr-auto inline-flex min-h-control items-center text-foreground no-underline">
-          <StableLabel text={brand} other={other.brand} />
-        </Link>
+      <div className="mx-auto flex max-w-page flex-wrap items-center gap-x-4 px-6 py-2 xl:max-w-none">
+        {/* El logo toma el espacio que dejan el menú y los botones. */}
+        <div className="flex min-w-0 flex-1 basis-0">
+          <Link to={urlFor('home', lang)} className="group inline-flex min-h-control min-w-0 items-center">
+            {/* Con nombre. Entre 1041 y 1199 px no cabe junto al menú abierto y queda solo el símbolo. */}
+            <span className="flex min-w-0 lg:max-xl:hidden">
+              {logos.map(({ theme, width, className }) => (
+                <img key={theme} src={`/logo/horizontal-${theme}${logoLang}-web.webp`} alt={brand} width={width} height={192} className={`h-14 w-auto max-w-full object-contain object-left md:h-16 ${logoHover} ${className}`} />
+              ))}
+            </span>
+            <span className="hidden lg:max-xl:flex">
+              {logos.map(({ theme, className }) => (
+                <img key={theme} src={`/logo/icono-192-${theme}.png`} alt={brand} width={192} height={192} className={`size-16 ${logoHover} ${className}`} />
+              ))}
+            </span>
+          </Link>
+        </div>
         <button
           ref={menuButton}
           type="button"

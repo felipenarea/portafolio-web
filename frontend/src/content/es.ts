@@ -25,9 +25,9 @@ export const es = {
     useLight: 'Usar tema claro',
   },
   footer: {
-    logoAlt: 'Logo alternativo (provisional)',
+    logoAlt: 'Logo de Felipe Narea',
     rights: 'Todos los derechos reservados.',
-    location: 'Felipe Narea, Santiago de Chile',
+    location: 'Felipe Alberto Enrique Narea Gago, Santiago de Chile',
   },
   contactBand: {
     title: '¿Conversamos sobre tu proyecto?',

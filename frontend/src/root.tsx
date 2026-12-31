@@ -17,7 +17,14 @@ export function Layout({ children }: { children: ReactNode }) {
         <meta charSet="UTF-8" />
         <script dangerouslySetInnerHTML={{ __html: applySavedTheme }} />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        {/* Cuadro blanco: se lee sobre cualquier color de pestaña, sin depender del tema del navegador. */}
+        <link rel="icon" type="image/png" sizes="192x192" href="/logo/icono-fn-192.png" />
+        <link rel="icon" type="image/png" sizes="96x96" href="/logo/icono-fn-96.png" />
+        <link rel="icon" type="image/png" sizes="48x48" href="/logo/icono-fn-48.png" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/logo/icono-fn-32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/logo/icono-fn-16.png" />
+        <link rel="apple-touch-icon" href="/logo/icono-telefono-180.png" />
+        <link rel="manifest" href="/manifest.webmanifest" />
         <Meta />
         <Links />
       </head>

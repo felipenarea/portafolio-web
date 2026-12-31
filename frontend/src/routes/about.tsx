@@ -23,9 +23,15 @@ export default function About() {
       <title>{`${meta.title} · ${brand}`}</title>
       <meta name="description" content={meta.lead} />
 
-      <header className="veil py-10">
-        <h1>{meta.title}</h1>
-        <p className="mt-4 text-reading">{meta.lead}</p>
+      {/* En columna el símbolo queda arriba del título; desde md, a su derecha. */}
+      <header className="veil flex flex-col-reverse items-start gap-4 py-10 md:flex-row md:items-center md:justify-between md:gap-10">
+        <div>
+          <h1>{meta.title}</h1>
+          <p className="mt-4 text-reading">{meta.lead}</p>
+        </div>
+        {/* Decorativo: el nombre ya está en el texto. */}
+        <img src="/logo/simbolo-claro.webp" alt="" width={1024} height={1024} className="size-32 shrink-0 md:size-48 dark:hidden" />
+        <img src="/logo/simbolo-oscuro.webp" alt="" width={1024} height={1024} className="hidden size-32 shrink-0 md:size-48 dark:block" />
       </header>
 
       {/* relative: el texto queda por encima del velo del encabezado. */}
