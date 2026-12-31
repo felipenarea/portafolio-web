@@ -35,7 +35,7 @@ function TermList({ items, icons }: { items: { name: string; text: string }[]; i
       {items.map(({ name, text }, index) => {
         const Icon = icons?.[index]
         return (
-          <div key={name} className={`group ${row} ${Icon ? 'md:items-start' : ''} border-t py-6 first:border-t-0 first:pt-0`}>
+          <div key={name} className={`group ${row} ${Icon ? 'md:grid-cols-[13rem_minmax(0,1fr)] md:items-start' : ''} border-t py-6 first:border-t-0 first:pt-0`}>
             <dt className={`${label} flex flex-col items-start gap-2 md:flex-row md:items-center`}>
               {Icon && (
                 <span className={iconBox}>
@@ -44,7 +44,7 @@ function TermList({ items, icons }: { items: { name: string; text: string }[]; i
               )}
               {name}
             </dt>
-            <dd className="text-reading md:col-span-3">{text}</dd>
+            <dd className={`text-reading ${Icon ? '' : 'md:col-span-3'}`}>{text}</dd>
           </div>
         )
       })}
