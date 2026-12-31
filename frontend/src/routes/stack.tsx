@@ -54,19 +54,20 @@ export default function Stack() {
     <>
       <Seo title={`${pages.stack} · ${brand}`} description={stackPage.lead} />
 
-      <header className="veil mx-auto max-w-reading py-10">
+      <header className="veil mx-auto max-w-reading py-10 min-[1200px]:net-header">
         <h1>{pages.stack}</h1>
         <p className="mt-4 text-reading">{stackPage.lead}</p>
+        <div className="mt-6">
+          <StackSearch
+            ref={searchRef}
+            label={stackPage.searchLabel}
+            placeholder={stackPage.searchPlaceholder}
+            value={query}
+            onChange={setQuery}
+            count={found === 1 ? stackPage.countOne : stackPage.countMany.replace('{count}', String(found))}
+          />
+        </div>
       </header>
-
-      <StackSearch
-        ref={searchRef}
-        label={stackPage.searchLabel}
-        placeholder={stackPage.searchPlaceholder}
-        value={query}
-        onChange={setQuery}
-        count={found === 1 ? stackPage.countOne : stackPage.countMany.replace('{count}', String(found))}
-      />
 
       {/* Las que no coinciden se ocultan sin quitarlas: una tarjeta abierta sigue abierta. */}
       {/* relative: las tarjetas quedan por encima del velo del encabezado. */}

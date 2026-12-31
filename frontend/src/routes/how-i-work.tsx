@@ -26,7 +26,7 @@ export default function HowIWork() {
     <article>
       <Seo title={`${pages.howIWork} · ${brand}`} description={meta.lead} />
 
-      <header className="veil mx-auto max-w-reading py-10">
+      <header className="veil mx-auto max-w-reading py-10 min-[1200px]:net-header">
         <h1>{meta.title}</h1>
         <p className="mt-4 text-reading">{meta.lead}</p>
       </header>

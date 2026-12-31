@@ -29,7 +29,7 @@ export default function Experience() {
     <article className="mx-auto max-w-reading">
       <Seo title={`${meta.title} · ${brand}`} description={meta.lead} />
 
-      <header className="veil py-10">
+      <header className="veil py-10 min-[1200px]:net-header">
         <h1>{meta.title}</h1>
         <p className="mt-4 text-reading">{meta.lead}</p>
         {cv[lang] && (

@@ -460,6 +460,12 @@
   }
 }
 
+/* Cabecera con la red alrededor: le reserva su alto para que no tape lo que sigue */
+@utility net-header {
+  min-height: --spacing(120);
+  align-content: center;
+}
+
 /* Subrayado animado de la barra y de los botones (D40). Va en el texto del enlace */
 @utility underline-slide {
   background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 0% 2px;
@@ -564,8 +570,19 @@
 
   /* Fundido entre páginas. Cada enlace lo pide con la propiedad viewTransition */
   ::view-transition-old(root),
-  ::view-transition-new(root) {
+  ::view-transition-new(root),
+  ::view-transition-old(network),
+  ::view-transition-new(network) {
     animation-duration: var(--duration-feedback);
+  }
+
+  /* La red no se atenúa si está en las dos páginas. Si solo está en una, se funde con ella */
+  ::view-transition-old(network):not(:only-child) {
+    display: none;
+  }
+
+  ::view-transition-new(network):not(:only-child) {
+    animation: none;
   }
 
   /* Aparte de la regla de abajo: * no alcanza a estas capas, y un navegador que

@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react'
 import { Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation } from 'react-router'
+import { NetworkBackground } from './components/HomeArt.tsx'
 import SiteFooter from './components/SiteFooter.tsx'
 import SiteHeader from './components/SiteHeader.tsx'
 import './index.css'
 import { applySavedTheme } from './lib/theme.ts'
-import { langFromUrl } from './lib/urls.ts'
+import { langFromUrl, pageFromUrl, type PageId } from './lib/urls.ts'
 
 // El molde HTML de todas las páginas.
 export function Layout({ children }: { children: ReactNode }) {
@@ -37,12 +38,23 @@ export function Layout({ children }: { children: ReactNode }) {
   )
 }
 
+// Páginas sin la red alrededor del título. Sus cabeceras tampoco llevan net-header.
+const withoutNetwork: (PageId | undefined)[] = ['privacy', 'terms', 'contact']
+
 // Lo que se repite en todas las páginas. <Outlet /> es la página actual.
 export default function Root() {
+  const { pathname } = useLocation()
+
   return (
     <>
       <SiteHeader />
-      <main id="content" tabIndex={-1} className="overflow-x-clip">
+      <main id="content" tabIndex={-1} className="relative overflow-x-clip">
+        {/* Está fuera de la página para que no se vuelva a construir al navegar. */}
+        {!withoutNetwork.includes(pageFromUrl(pathname)) && (
+          <div className="absolute inset-x-0 top-0 h-120">
+            <NetworkBackground />
+          </div>
+        )}
         <div className="mx-auto max-w-page px-6">
           <Outlet />
         </div>

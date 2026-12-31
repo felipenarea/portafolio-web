@@ -53,6 +53,12 @@ export default function SiteHeader() {
       // Abre la cascada de entrada. Como no se vuelve a montar, baja solo en la primera carga.
       className="reading-progress sticky top-0 z-10 border-b bg-background motion-safe:animate-drop"
       onKeyDown={(event) => event.key === 'Escape' && closeMenu()}
+      // Al salir con Tab el menú se cierra: abierto taparía el elemento con el foco.
+      // Sin destino no se cierra: tocar un hueco del menú, o un enlace en Safari, no da el foco a nada.
+      onBlur={(event) => {
+        const next = event.relatedTarget
+        if (next && !event.currentTarget.contains(next)) setOpenedAt(null)
+      }}
     >
       <a href="#content" className="sr-only focus:not-sr-only focus:block focus:p-4">
         {header.skip}

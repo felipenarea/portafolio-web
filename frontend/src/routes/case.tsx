@@ -42,7 +42,7 @@ export default function CasePage() {
     <article data-reading>
       <Seo title={meta.title} description={meta.summary} type="article" />
 
-      <header className="veil mx-auto max-w-reading py-6 md:py-10">
+      <header className="veil mx-auto max-w-reading py-6 md:py-10 min-[1200px]:net-header">
         <p className="font-semibold text-label-accent">{meta.label}</p>
         <h1 className="mt-2 max-w-[15em]">{meta.title}</h1>
         <p className="mt-4 max-w-reading text-reading">{meta.summary}</p>
