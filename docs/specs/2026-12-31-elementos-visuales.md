@@ -9,7 +9,7 @@ Inicio es casi solo texto. A primera vista no se nota que su autor trabaja en in
 ## Alcance
 
 - Incluye, elegido por el autor el 31-12-2026:
-  - **A. Fondo animado:** un sistema distribuido a los dos lados del encabezado, sin pasar por el texto (D71).
+  - **A. Fondo animado:** un sistema distribuido a los dos lados del encabezado, sin pasar por el texto, solo desde 1200 px de ancho (D71).
   - **C. Ilustración propia:** un dibujo de línea que junta un edificio, un gráfico y código, y se traza al aparecer. Va en la sección "Antes de programar, entiendo las reglas".
   - **D. Íconos en movimiento:** íconos de Lucide en las listas de rubros, usos de IA y carrera, que aparecen al bajar y responden al cursor.
 - Fuera de alcance, y por qué:

@@ -80,7 +80,7 @@ El objetivo cambió: el sitio se dirige primero a empresas con equipo de desarro
 | D68 | Índice y acordeón en Inicio, índices del sitio y fondo. **Modifica D67** | Índice bajo el carrusel; preguntas en acordeón cerrado; índices en una línea por título, con separador, usando el margen izquierdo; red que se mueve en V sin parar, con control de pausa | Títulos partidos con la lectura centrada; un trazo que recorre la red | "que se eviten saltos de linea para un mismo titulo y un separador entre titulo" |
 | D69 | Letra de los títulos | Se conserva Literata con tamaño óptico, 126 KB | La versión solo con grosor, 58 KB | El autor no lo indicó: "Déjala así" |
 | D70 | Red de Inicio. **Modifica D68** | Se construye al cargar y transmite señales sin parar, fuera del texto y sin botón de pausa | La red en V, nodos que siguen el cursor, y detenerla antes de 5 segundos | "La animacion A debe ser constante" y "no necesito el boton". Se acepta que no cumple WCAG 2.2.2 |
-| D71 | Dibujo del encabezado de Inicio. **Modifica D70** | Sistema distribuido asimétrico: malla a la izquierda, arquitectura a la derecha y dos puentes que se encienden solo al pasar una señal. Bajo 1280 px, solo la arquitectura | Red única a la derecha, núcleo con satélites, dibujos sueltos a la izquierda | "algo de asimetria estaria bien, aunque manteniendo un equilibrio visual" |
+| D71 | Dibujo del encabezado de Inicio. **Modifica D70** | Sistema distribuido asimétrico: malla a la izquierda, arquitectura a la derecha y dos puentes que se encienden solo al pasar una señal. Bajo 1200 px de ancho no se muestra | Red única a la derecha, núcleo con satélites, dibujos sueltos a la izquierda | "algo de asimetria estaria bien, aunque manteniendo un equilibrio visual" |
 
 ## Patrones
 

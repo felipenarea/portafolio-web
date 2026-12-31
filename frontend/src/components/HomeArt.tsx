@@ -188,34 +188,23 @@ function Architecture() {
   )
 }
 
-// Desde xl se ve completo y centrado sobre la columna, por detrás y sin pasar por el texto.
-// Más angosto, solo la arquitectura, bajo los botones.
+// Solo desde 1200 px de ancho, centrado sobre la columna, por detrás y sin pasar por el texto.
+// En teléfono y tableta no se muestra. Entre 1200 y 1256 px se reduce un poco para caber.
 // El autor la quiere constante y sin control de pausa: no cumple WCAG 2.2.2 (D70).
 // Con movimiento reducido queda quieta.
 export function NetworkBackground() {
   return (
-    <>
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 1232 480"
-        width={1232}
-        height={480}
-        className="pointer-events-none absolute top-1/2 left-1/2 -z-10 hidden max-w-none -translate-x-1/2 -translate-y-1/2 text-link xl:block print:hidden"
-      >
-        {/* La petición va por arriba y, medio ciclo después, vuelve la respuesta. */}
-        <Bridge d={request} wait={0} />
-        <Bridge d={response} wait={bridgeCycle / 2} />
-        <Mesh />
-        <Architecture />
-      </svg>
-      <svg
-        aria-hidden="true"
-        viewBox="970 80 250 310"
-        className="pointer-events-none mx-auto mt-6 h-auto w-full max-w-72 text-link xl:hidden print:hidden"
-      >
-        <Architecture />
-      </svg>
-    </>
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 1232 480"
+      className="pointer-events-none absolute top-1/2 left-1/2 -z-10 hidden h-auto w-[min(1232px,calc(100vw-(--spacing(6))))] max-w-none -translate-x-1/2 -translate-y-1/2 text-link min-[1200px]:block print:hidden"
+    >
+      {/* La petición va por arriba y, medio ciclo después, vuelve la respuesta. */}
+      <Bridge d={request} wait={0} />
+      <Bridge d={response} wait={bridgeCycle / 2} />
+      <Mesh />
+      <Architecture />
+    </svg>
   )
 }
 

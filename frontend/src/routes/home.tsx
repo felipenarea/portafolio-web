@@ -69,7 +69,7 @@ export default function Home() {
 
       {/* Entrada en cascada (D66). El turno 0 es la cabecera y el 5, el carrusel.
           El título y la bajada usan slide: visibles desde el primer cuadro (LCP). */}
-      <div className="veil py-10 xl:min-h-120 xl:py-16 motion-safe:before:animate-appear">
+      <div className="veil py-10 min-[1200px]:min-h-120 min-[1200px]:py-16 motion-safe:before:animate-appear">
         <p className={`mb-2 ${label} motion-safe:animate-rise motion-safe:stagger-1`}>{home.jobTitle}</p>
         <h1 className="max-w-[14em] motion-safe:animate-slide motion-safe:stagger-2">{home.title}</h1>
         <p className="mt-4 mb-10 max-w-reading text-reading motion-safe:animate-slide motion-safe:stagger-3">{home.lead}</p>
