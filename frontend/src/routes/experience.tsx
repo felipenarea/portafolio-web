@@ -14,7 +14,7 @@ const mdxStyles: MDXComponents = {
   h2: (props) => <h2 className="mt-16 mb-2 first:mt-10" {...props} />,
   p: (props) => <p className="mt-2 text-reading" {...props} />,
   a: ({ href = '', children }) => (
-    <Link to={href} className="inline-flex min-h-control items-center">
+    <Link viewTransition to={href} className="inline-flex min-h-control items-center">
       {children}
     </Link>
   ),
@@ -40,7 +40,7 @@ export default function Experience() {
       </header>
 
       {/* relative: el texto queda por encima del velo del encabezado. */}
-      <div className="relative">
+      <div className="relative reveal-children">
         <Body components={mdxStyles} />
       </div>
 

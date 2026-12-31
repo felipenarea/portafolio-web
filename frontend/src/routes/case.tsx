@@ -38,7 +38,8 @@ export default function CasePage() {
   }
 
   return (
-    <article>
+    // data-reading enciende la línea de avance de la cabecera.
+    <article data-reading>
       <Seo title={meta.title} description={meta.summary} type="article" />
 
       <header className="veil mx-auto max-w-reading py-6 md:py-10">
@@ -55,9 +56,9 @@ export default function CasePage() {
         </dl>
       </header>
 
-      <div className="mx-auto mt-10 grid max-w-reading gap-10 lg:max-w-none lg:grid-cols-[minmax(0,1fr)_minmax(0,var(--container-reading))_minmax(0,1fr)]">
+      <div className="mt-10 with-index">
         <PageIndex label={caseIndex.label} title={caseIndex.title} entries={tableOfContents} />
-        <div>
+        <div className="reveal-children">
           <Body components={mdxStyles} />
         </div>
       </div>

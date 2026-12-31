@@ -10,7 +10,7 @@ export default function LanguageSwitch() {
     <ul className="flex gap-2" aria-label={texts[current].header.language}>
       {langs.map((lang) => (
         <li key={lang}>
-          <Link
+          <Link viewTransition
             to={urlInLanguage(pathname, lang)}
             lang={lang}
             hrefLang={lang}

@@ -30,12 +30,12 @@ export default function About() {
           <p className="mt-4 text-reading">{meta.lead}</p>
         </div>
         {/* Decorativo: el nombre ya está en el texto. */}
-        <img src="/logo/simbolo-claro.webp" alt="" width={1024} height={1024} className="size-32 shrink-0 md:size-48 dark:hidden" />
-        <img src="/logo/simbolo-oscuro.webp" alt="" width={1024} height={1024} className="hidden size-32 shrink-0 md:size-48 dark:block" />
+        <img loading="lazy" src="/logo/simbolo-claro.webp" alt="" width={1024} height={1024} className="size-32 shrink-0 md:size-48 dark:hidden" />
+        <img loading="lazy" src="/logo/simbolo-oscuro.webp" alt="" width={1024} height={1024} className="hidden size-32 shrink-0 md:size-48 dark:block" />
       </header>
 
       {/* relative: el texto queda por encima del velo del encabezado. */}
-      <div className="relative">
+      <div className="relative reveal-children">
         <Body components={mdxStyles} />
       </div>
 

@@ -50,7 +50,8 @@ export default function SiteHeader() {
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-10 border-b bg-background"
+      // Abre la cascada de entrada. Como no se vuelve a montar, baja solo en la primera carga.
+      className="reading-progress sticky top-0 z-10 border-b bg-background motion-safe:animate-drop"
       onKeyDown={(event) => event.key === 'Escape' && closeMenu()}
     >
       <a href="#content" className="sr-only focus:not-sr-only focus:block focus:p-4">
@@ -59,16 +60,16 @@ export default function SiteHeader() {
       <div className="mx-auto flex max-w-page flex-wrap items-center gap-x-4 px-6 py-2 xl:max-w-none">
         {/* El logo toma el espacio que dejan el menú y los botones. */}
         <div className="flex min-w-0 flex-1 basis-0">
-          <Link to={urlFor('home', lang)} className="group inline-flex min-h-control min-w-0 items-center">
+          <Link viewTransition to={urlFor('home', lang)} className="group inline-flex min-h-control min-w-0 items-center">
             {/* Con nombre. Entre 1041 y 1199 px no cabe junto al menú abierto y queda solo el símbolo. */}
             <span className="flex min-w-0 lg:max-xl:hidden">
               {logos.map(({ theme, width, className }) => (
-                <img key={theme} src={`/logo/horizontal-${theme}${logoLang}-web.webp`} alt={brand} width={width} height={192} className={`h-14 w-auto max-w-full object-contain object-left md:h-16 ${logoHover} ${className}`} />
+                <img key={theme} loading="lazy" src={`/logo/horizontal-${theme}${logoLang}-web.webp`} alt={brand} width={width} height={192} className={`h-14 w-auto max-w-full object-contain object-left md:h-16 ${logoHover} ${className}`} />
               ))}
             </span>
             <span className="hidden lg:max-xl:flex">
               {logos.map(({ theme, className }) => (
-                <img key={theme} src={`/logo/icono-192-${theme}.png`} alt={brand} width={192} height={192} className={`size-16 ${logoHover} ${className}`} />
+                <img key={theme} loading="lazy" src={`/logo/icono-192-${theme}.png`} alt={brand} width={192} height={192} className={`size-16 ${logoHover} ${className}`} />
               ))}
             </span>
           </Link>
@@ -86,12 +87,12 @@ export default function SiteHeader() {
         <nav
           id="menu"
           aria-label={header.nav}
-          className={`${open ? 'flex' : 'hidden'} basis-full flex-col gap-4 pt-4 lg:flex lg:basis-auto lg:flex-row lg:items-center lg:pt-0`}
+          className={`${open ? 'flex motion-safe:max-lg:animate-unfold' : 'hidden'} basis-full flex-col gap-4 pt-4 lg:flex lg:basis-auto lg:flex-row lg:items-center lg:pt-0`}
         >
           <ul className="flex flex-col lg:flex-row lg:gap-4">
             {menuPages.map((page) => (
               <li key={page} className="border-b lg:border-b-0">
-                <NavLink
+                <NavLink viewTransition
                   to={urlFor(page, lang)}
                   className="flex min-h-control items-center text-foreground no-underline aria-[current=page]:text-link"
                 >
@@ -104,7 +105,7 @@ export default function SiteHeader() {
             <LanguageSwitch />
             <ThemeToggle />
           </div>
-          <Link
+          <Link viewTransition
             to={urlFor('contact', lang)}
             className="inline-flex min-h-control items-center justify-center rounded-full bg-primary px-6 text-primary-foreground no-underline hover:bg-primary-hover hover:text-primary-foreground"
           >

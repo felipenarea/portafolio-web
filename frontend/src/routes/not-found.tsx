@@ -14,13 +14,13 @@ export default function NotFound() {
       <h1 className="mt-2">{notFoundPage.title}</h1>
       <p className="mt-4 text-reading">{notFoundPage.lead}</p>
       <div className="mt-6 flex flex-wrap items-center gap-6">
-        <Link
+        <Link viewTransition
           to={urlFor('home', lang)}
           className="inline-flex min-h-control items-center rounded-full bg-primary px-6 font-semibold text-primary-foreground no-underline hover:bg-primary-hover hover:text-primary-foreground active:translate-y-px active:underline motion-reduce:active:translate-y-0"
         >
           <span className="underline-slide">{notFoundPage.home}</span>
         </Link>
-        <Link to={urlFor('projects', lang)} className="inline-flex min-h-control items-center">
+        <Link viewTransition to={urlFor('projects', lang)} className="inline-flex min-h-control items-center">
           {notFoundPage.projects}
         </Link>
       </div>

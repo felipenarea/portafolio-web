@@ -7,8 +7,8 @@ export default function PageIndex({ label, title, entries }: Props) {
   const list = (
     <ol>
       {entries.map((entry) => (
-        <li key={entry.id}>
-          <a href={`#${entry.id}`} className="flex min-h-control items-center text-muted-foreground no-underline hover:text-link hover:underline">
+        <li key={entry.id} className="border-t first:border-t-0">
+          <a href={`#${entry.id}`} className="flex min-h-control items-center text-muted-foreground no-underline hover:text-link hover:underline lg:whitespace-nowrap">
             {entry.value}
           </a>
         </li>

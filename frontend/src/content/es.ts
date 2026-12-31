@@ -92,6 +92,8 @@ export const es = {
     showAll: 'Ver todas',
   },
   home: {
+    indexLabel: 'Partes de Inicio',
+    indexTitle: 'En esta página',
     pageTitle: 'Ingeniero Civil Informático en Chile | Felipe Narea',
     title: 'Convierto reglas de negocio complejas en software',
     lead: 'Como consultor informático, desarrollo software a medida, integro sistemas y automatizo procesos, con IA cuando aporta.',

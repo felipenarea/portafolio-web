@@ -20,7 +20,7 @@ export default function Projects() {
       </header>
 
       {/* relative: las tarjetas quedan por encima del velo del encabezado. */}
-      <ul className="relative grid gap-6">
+      <ul className="relative grid gap-6 reveal-children">
         {cases[lang].map(({ meta }) => (
           <li key={meta.page}>
             <FeatureCard

@@ -19,13 +19,13 @@ export default function SiteFooter() {
         <div className="flex flex-col gap-6 md:flex-row md:items-center">
           <div className="flex flex-col items-center gap-4 self-center md:mr-auto md:self-auto">
             {/* En blanco: el fondo del pie es azul en claro y rojo en oscuro, y el logo a color se pierde. */}
-            <img src={`/logo/vertical-oscuro${logoLang}-web.webp`} alt={footer.logoAlt} width={440} height={480} className="h-48 w-auto brightness-0 invert" />
+            <img loading="lazy" src={`/logo/vertical-oscuro${logoLang}-web.webp`} alt={footer.logoAlt} width={440} height={480} className="h-48 w-auto brightness-0 invert" />
             <p>{footer.location}</p>
           </div>
           <ul className="flex flex-wrap gap-x-6">
             {(['contact', 'privacy', 'terms'] as const).map((page) => (
               <li key={page}>
-                <Link to={urlFor(page, lang)} className={linkClass}>
+                <Link viewTransition to={urlFor(page, lang)} className={linkClass}>
                   <span className="stable-width" data-other={other.pages[page]}>
                     <span>{pages[page]}</span>
                   </span>

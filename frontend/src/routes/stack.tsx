@@ -73,7 +73,7 @@ export default function Stack() {
       <ul className="relative mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" hidden={found === 0}>
         {cards.map(({ id, matches, ...card }, index) => (
           // Entran una tras otra. Al volver a aparecer tras una búsqueda, entran de nuevo.
-          <li key={id} hidden={!matches} className="motion-safe:animate-rise" style={{ animationDelay: `${index * 60}ms` }}>
+          <li key={id} hidden={!matches} className="motion-safe:animate-rise" style={{ animationDelay: `calc(var(--stagger) * ${index})` }}>
             <StackCard {...card} open={openId === id} onOpenChange={(open) => setOpenId(open ? id : null)} />
           </li>
         ))}
