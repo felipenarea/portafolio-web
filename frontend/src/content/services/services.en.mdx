@@ -1,0 +1,43 @@
+export const meta = {
+  title: 'How can I help you?',
+  lead: 'I analyse your problem, design a solution and build it. The first step is free.',
+  indexLabel: 'Parts of Services',
+  indexTitle: 'On this page',
+  contact: 'Tell me about your project',
+  seeGuarantees: 'See guarantees',
+  guaranteesId: 'guarantees',
+}
+
+## The stages
+
+You can stop at the end of any of them, and keep what was delivered.
+
+<Steps
+  labels={{ receives: 'You get', price: 'Cost' }}
+  items={[
+    { title: 'Pre-project', text: 'We talk about the problem and I tell you whether I can help.', receives: 'A summary with the scope and the open questions', price: 'Free' },
+    { title: 'Analysis', text: 'I review the process, the people and the systems involved.', receives: 'Requirements, risks and priorities' },
+    { title: 'Proposed solution', text: 'I compare alternatives and explain what each one gains and loses.', receives: 'Design, timeline and budget' },
+    { title: 'Development', text: 'I build in parts that you can try.', receives: 'Software with tests and documentation' },
+    { title: 'Follow-up', text: 'I check how it works in real use, and adjust it.', receives: 'Agreed fixes and improvements' },
+  ]}
+/>
+
+To find out what your project costs, write to me.
+
+## What is free, and how far it goes
+
+The pre-project is a one-hour conversation and a written summary. It does not commit you to hiring me, and it does not include detailed design or code. I take up to four a month.
+
+## Guarantees
+
+<ResponsiveTable
+  caption="What is put in writing before starting"
+  head={['Topic', 'Commitment']}
+  rows={[
+    ['Bugs', 'For 180 days after delivery, I fix at no cost whatever does not work as agreed'],
+    ['Changes', 'Anything that was not in the agreement is quoted separately, before doing it'],
+    ['Ownership', 'The code is yours once it is paid for. I may reuse generic parts that contain nothing about your business'],
+    ['Confidentiality', 'I do not publish your case without your permission'],
+  ]}
+/>

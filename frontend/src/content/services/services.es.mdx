@@ -1,0 +1,43 @@
+export const meta = {
+  title: '¿En qué puedo ayudarte?',
+  lead: 'Analizo tu problema, diseño una solución y la construyo. El primer paso no tiene costo.',
+  indexLabel: 'Partes de Servicios',
+  indexTitle: 'En esta página',
+  contact: 'Cuéntame tu proyecto',
+  seeGuarantees: 'Ver garantías',
+  guaranteesId: 'garantías',
+}
+
+## Las etapas
+
+Puedes detenerte al final de cualquiera, y quedarte con lo entregado.
+
+<Steps
+  labels={{ receives: 'Recibes', price: 'Costo' }}
+  items={[
+    { title: 'Preproyecto', text: 'Conversamos sobre el problema y te digo si puedo ayudarte.', receives: 'Un resumen con el alcance y las dudas por resolver', price: 'Gratis' },
+    { title: 'Análisis', text: 'Reviso el proceso, las personas y los sistemas que participan.', receives: 'Requisitos, riesgos y prioridades' },
+    { title: 'Propuesta de solución', text: 'Comparo alternativas y explico lo que se gana y se pierde con cada una.', receives: 'Diseño, plazos y presupuesto' },
+    { title: 'Desarrollo', text: 'Construyo por partes que puedas probar.', receives: 'Software con pruebas y documentación' },
+    { title: 'Seguimiento', text: 'Reviso cómo funciona con uso real, y lo ajusto.', receives: 'Correcciones y mejoras acordadas' },
+  ]}
+/>
+
+Para saber cuánto cuesta tu proyecto, escríbeme.
+
+## Qué es gratis, y hasta dónde
+
+El preproyecto es una conversación de una hora y un resumen escrito. No te obliga a contratar, y no incluye diseño detallado ni código. Tomo hasta cuatro al mes.
+
+## Garantías
+
+<ResponsiveTable
+  caption="Qué queda por escrito antes de empezar"
+  head={['Tema', 'Compromiso']}
+  rows={[
+    ['Errores', 'Durante 180 días desde la entrega, corrijo sin costo lo que no funcione como se acordó'],
+    ['Cambios', 'Lo que no estaba en el acuerdo se cotiza aparte, antes de hacerlo'],
+    ['Propiedad', 'El código es tuyo cuando está pagado. Puedo reutilizar piezas genéricas que no contengan nada de tu negocio'],
+    ['Confidencialidad', 'No publico tu caso sin tu permiso'],
+  ]}
+/>
