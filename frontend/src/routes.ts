@@ -7,6 +7,7 @@ const files: Partial<Record<PageId, string>> = {
   projects: 'routes/projects.tsx',
   stack: 'routes/stack.tsx',
   about: 'routes/about.tsx',
+  experience: 'routes/experience.tsx',
   howIWork: 'routes/how-i-work.tsx',
   buildingCodeCase: 'routes/case.tsx',
   freebreathCase: 'routes/case.tsx',
