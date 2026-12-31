@@ -69,6 +69,7 @@ El objetivo cambió: el sitio se dirige primero a empresas con equipo de desarro
 | D57 | Cómo trabajo en generalidades | La página cuenta cómo actúa el autor, sin casos específicos de trabajos anteriores | Contar un desacuerdo y una emergencia reales, sin nombres | "Prefiero no contar casos especificos, solo generalidades que sean buena forma de publicitarme" |
 | D58 | Logo propio | Logo FN en flor, con una versión para fondo claro y otra para oscuro, en la cabecera, el pie y la pestaña | Seguir con el logo provisional | Motivo pendiente: el autor lo escribe |
 | D59 | Correo público | contacto@felipenarea.dev, con el dominio propio | Cuenta nueva de Gmail | La dirección se conserva aunque cambie el proveedor (motivo propuesto por Claude, aceptado por el autor) |
+| D60 | Condiciones de los servicios | Preproyecto gratis de 1 hora, hasta 4 al mes. Garantía de 180 días. El código es del cliente cuando está pagado, y se pueden reutilizar piezas genéricas | 2 o 1 preproyectos al mes; 30, 60 o 90 días; otras formas de propiedad | Motivo pendiente: el autor lo escribe |
 
 ## Patrones
 
