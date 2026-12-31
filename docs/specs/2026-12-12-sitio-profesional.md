@@ -15,6 +15,8 @@ Un sitio bilingüe que presenta a un ingeniero que entiende el negocio, diseña 
 | Empresas medianas o grandes, con equipo de desarrollo de más de 5 personas. Sobre todo finanzas, retail y consultoría | Qué ha construido, cómo razona y cómo trabaja con otras áreas | Principal |
 | Quien busca apoyo técnico o un socio para un proyecto | Si entiende su problema y cómo contactarlo | Secundaria |
 
+Desde el 31 de diciembre de 2026 (D62) también se orienta a empresas pequeñas y medianas que buscan un consultor informático independiente.
+
 **Tono:** carta de presentación personal.
 
 **Señales de éxito**, desde que exista el dominio:
@@ -43,7 +45,7 @@ Cada sprint termina con su trabajo de computador y de teléfono. El detalle de t
 
 | Página | Contenido |
 |---|---|
-| Inicio | Propuesta de valor, [presentación y carrusel](2026-12-30-presentacion-y-carrusel.md) (D51), negocios que ha tenido que entender, "Actualmente", CV y contacto. Solo lo más relevante |
+| Inicio | Propuesta de valor, [presentación y carrusel](2026-12-30-presentacion-y-carrusel.md) (D51), rubros, preguntas que resuelve, criterio para usar IA (D65), CV y contacto. Sin "Actualmente" (D64). Solo lo más relevante |
 | Proyectos y una página por caso | Situación, rol, restricciones, decisión difícil, lo que salió mal, resultado y qué haría distinto. Cada proyecto lista sus tecnologías |
 | Stack | Tarjetas con buscador. Cada una se abre y muestra un resumen y enlaces a sus proyectos. El nivel de uso es opcional |
 | Trayectoria | Empleadores, estudios, certificaciones y CV descargable |
@@ -59,7 +61,6 @@ Todas existen en español e inglés. Al cambiar de idioma cambian también boton
 
 - **Casos a fondo:** el lenguaje para normativas de construcción (trabajo de título), este sitio y, si se confirma que puede contarse, una migración a la nube que falló.
 - **Sin fichas breves (D53):** el proyecto universitario de predicción clínica, con crédito al equipo, se cuenta como un caso más. Los trabajos de retail y finanzas, solo si se confirma que pueden contarse.
-- **"Actualmente":** bloque corto con fecha y proyectos personales.
 - **Regla de publicación:** ningún trabajo hecho para terceros se publica sin que el autor confirme que se puede. Cambiarle los datos no basta: también se protege el diseño y la regla de negocio.
 - **No se publica:** teléfono, dirección ni documento de identidad. Tampoco logros o certificaciones sin confirmar.
 

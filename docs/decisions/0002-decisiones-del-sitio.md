@@ -70,6 +70,11 @@ El objetivo cambió: el sitio se dirige primero a empresas con equipo de desarro
 | D58 | Logo propio | Logo FN en flor, con una versión para fondo claro y otra para oscuro, en la cabecera, el pie y la pestaña | Seguir con el logo provisional | Motivo pendiente: el autor lo escribe |
 | D59 | Correo público | contacto@felipenarea.dev, con el dominio propio | Cuenta nueva de Gmail | La dirección se conserva aunque cambie el proveedor (motivo propuesto por Claude, aceptado por el autor) |
 | D60 | Condiciones de los servicios | Preproyecto gratis de 1 hora, hasta 4 al mes. Garantía de 180 días. El código es del cliente cuando está pagado, y se pueden reutilizar piezas genéricas | 2 o 1 preproyectos al mes; 30, 60 o 90 días; otras formas de propiedad | Motivo pendiente: el autor lo escribe |
+| D61 | Resultado en cada tarjeta de Inicio. **Amplía D23 y D54** | Toda tarjeta del carrusel muestra un resultado sobre el degradado, sin imágenes | Imágenes definitivas en cada tarjeta | "debe ser llamativo para entregar confianza y expertis y logros especificos" |
+| D62 | Público y título que se prioriza | "Ingeniero Civil Informático". Además de los equipos de desarrollo y sus líderes, el sitio se orienta a quien busca un consultor informático independiente, con foco en empresas pequeñas y medianas | Priorizar "desarrollador backend y full stack" | Motivo pendiente: el autor lo escribe |
+| D63 | CV descargable | Se publica como lo usa el autor | Quitarlo hasta igualarlo con Trayectoria | "es el mejor resumen que tengo" |
+| D64 | "Actualmente" en Inicio | Se quita el bloque | Actualizar su texto | "Actualmente no me gusta nada, quitalo" |
+| D65 | Secciones de Inicio | Reglas del negocio, rubros, preguntas que resuelve, qué puede hacer la IA, cuándo usarla, trabajo en pareja con IA y el título explicado para quien lo lee desde Europa. Los títulos de Inicio y Servicios parten con lo que se busca, y ambas páginas dicen "consultor informático". "Primero entiendo el problema" pasa a Cómo trabajo | Mantener los negocios con textos pendientes; mostrar un ejemplo específico de una regla | "Quiero Mensajes contundentes y no excederme con el texto" |
 
 ## Patrones
 

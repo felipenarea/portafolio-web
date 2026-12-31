@@ -2,6 +2,7 @@ import type { MDXComponents } from 'mdx/types'
 import { Link, useLocation } from 'react-router'
 import ContactBand from '../components/ContactBand.tsx'
 import Entry from '../components/Entry.tsx'
+import Seo from '../components/Seo.tsx'
 import { cv } from '../content/cv.ts'
 import { experience } from '../content/experience/experience.ts'
 import { texts } from '../content/texts.ts'
@@ -26,8 +27,7 @@ export default function Experience() {
 
   return (
     <article className="mx-auto max-w-reading">
-      <title>{`${meta.title} · ${brand}`}</title>
-      <meta name="description" content={meta.lead} />
+      <Seo title={`${meta.title} · ${brand}`} description={meta.lead} />
 
       <header className="veil py-10">
         <h1>{meta.title}</h1>

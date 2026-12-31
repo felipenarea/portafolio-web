@@ -64,7 +64,7 @@ export default function HomeCarousel({ lang }: { lang: Lang }) {
     >
       {/* Una sola tarjeta no se desliza: se centra a mano. */}
       <CarouselContent className={cn('-mx-2', !several && 'justify-center')}>
-        {slides.map(({ page, image }, index) => {
+        {slides.map(({ page }, index) => {
           const slide = copy[page]
 
           return (
@@ -82,9 +82,6 @@ export default function HomeCarousel({ lang }: { lang: Lang }) {
                 link={{ to: urlFor(page, lang), text: slide.link }}
                 figure={slide.figure}
                 figureLabel={slide.figureLabel}
-                image={image}
-                imageAlt={slide.imageAlt}
-                eager={index === 0}
               />
             </CarouselItem>
           )

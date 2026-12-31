@@ -1,4 +1,5 @@
 import { useLocation } from 'react-router'
+import Seo from '../components/Seo.tsx'
 import { texts } from '../content/texts.ts'
 import ContactForm from '../features/contact/ContactForm.tsx'
 import { contactEmail, linkedIn } from '../lib/links.ts'
@@ -10,8 +11,7 @@ export default function Contact() {
 
   return (
     <div className="mx-auto grid max-w-page items-start gap-10 px-6 py-10 md:grid-cols-2">
-      <title>{`${pages.contact} · ${brand}`}</title>
-      <meta name="description" content={t.lead} />
+      <Seo title={`${pages.contact} · ${brand}`} description={t.lead} />
 
       <div>
         <h1>{t.title}</h1>

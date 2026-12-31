@@ -4,6 +4,7 @@ import CodeBlock from '../components/CodeBlock.tsx'
 import ContactBand from '../components/ContactBand.tsx'
 import Figure from '../components/Figure.tsx'
 import PageIndex from '../components/PageIndex.tsx'
+import Seo from '../components/Seo.tsx'
 import { cases } from '../content/cases/cases.ts'
 import { technologies } from '../content/technologies.ts'
 import { texts } from '../content/texts.ts'
@@ -38,8 +39,7 @@ export default function CasePage() {
 
   return (
     <article>
-      <title>{meta.title}</title>
-      <meta name="description" content={meta.summary} />
+      <Seo title={meta.title} description={meta.summary} type="article" />
 
       <header className="veil mx-auto max-w-reading py-6 md:py-10">
         <p className="font-semibold text-label-accent">{meta.label}</p>

@@ -5,17 +5,15 @@ import type { es } from './es.ts'
 
 export type Slide = {
   page: keyof typeof es.slides & PageId
-  /** Ruta dentro de public/, de 1200×630 en PNG, JPG o WebP. */
-  image?: string
   /** La página aún no tiene contenido: la tarjeta solo se ve en desarrollo. */
   draft?: boolean
 }
 
 const all: Slide[] = [
   { page: 'buildingCodeCase' },
-  { page: 'projects', image: '/images/tarjetas/prueba-2.png', draft: true },
-  { page: 'experience', image: '/images/tarjetas/prueba-3.png', draft: true },
-  { page: 'services', image: '/images/tarjetas/prueba-4.png', draft: true },
+  { page: 'projects' },
+  { page: 'experience' },
+  { page: 'services' },
 ]
 
 export const slides = all.filter((slide) => import.meta.env.DEV || !slide.draft)

@@ -3,6 +3,7 @@ import { useLocation } from 'react-router'
 import ContactBand from '../components/ContactBand.tsx'
 import PageIndex from '../components/PageIndex.tsx'
 import ResponsiveTable from '../components/ResponsiveTable.tsx'
+import Seo from '../components/Seo.tsx'
 import Steps from '../components/Steps.tsx'
 import { method } from '../content/method/method.ts'
 import { texts } from '../content/texts.ts'
@@ -23,8 +24,7 @@ export default function HowIWork() {
 
   return (
     <article>
-      <title>{`${pages.howIWork} · ${brand}`}</title>
-      <meta name="description" content={meta.lead} />
+      <Seo title={`${pages.howIWork} · ${brand}`} description={meta.lead} />
 
       <header className="veil mx-auto max-w-reading py-10">
         <h1>{meta.title}</h1>

@@ -5,6 +5,7 @@ import type { Lang } from '../../lib/urls.ts'
 type ServicesFile = {
   default: MDXContent
   meta: {
+    pageTitle: string
     title: string
     lead: string
     indexLabel: string
