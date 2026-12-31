@@ -10,14 +10,16 @@ export default function SiteFooter() {
   const lang = langFromUrl(useLocation().pathname)
   const { brand, footer, pages } = texts[lang]
   const other = texts[lang === 'es' ? 'en' : 'es']
+  // Los logos con texto tienen una copia en inglés.
+  const logoLang = lang === 'en' ? '-en' : ''
 
   return (
     <footer className="bg-primary py-10 text-primary-foreground">
       <div className="mx-auto max-w-page px-6">
         <div className="flex flex-col gap-6 md:flex-row md:items-center">
-          {/* Logo provisional: se reemplaza el archivo cuando exista el definitivo. */}
-          <div className="mr-auto flex items-center gap-4">
-            <img src="/images/logo-alternativo.svg" alt={footer.logoAlt} width={48} height={48} />
+          <div className="flex flex-col items-center gap-4 self-center md:mr-auto md:self-auto">
+            {/* En blanco: el fondo del pie es azul en claro y rojo en oscuro, y el logo a color se pierde. */}
+            <img src={`/logo/vertical-oscuro${logoLang}-web.webp`} alt={footer.logoAlt} width={440} height={480} className="h-48 w-auto brightness-0 invert" />
             <p>{footer.location}</p>
           </div>
           <ul className="flex flex-wrap gap-x-6">

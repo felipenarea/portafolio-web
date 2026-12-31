@@ -26,9 +26,9 @@ export const en: typeof es = {
     useLight: 'Use light theme',
   },
   footer: {
-    logoAlt: 'Alternative logo (placeholder)',
+    logoAlt: 'Felipe Narea logo',
     rights: 'All rights reserved.',
-    location: 'Felipe Narea, Santiago, Chile',
+    location: 'Felipe Alberto Enrique Narea Gago, Santiago, Chile',
   },
   contactBand: {
     title: 'Shall we talk about your project?',
