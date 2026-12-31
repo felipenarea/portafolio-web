@@ -50,7 +50,7 @@ export default function StackCard({ name, logo, area, summary, level, projects, 
           <ul className="mt-2">
             {projects.map((project) => (
               <li key={project.to}>
-                <Link to={project.to} className="flex min-h-control items-center">
+                <Link viewTransition to={project.to} className="flex min-h-control items-center">
                   {project.title}
                 </Link>
               </li>

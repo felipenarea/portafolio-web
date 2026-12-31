@@ -28,7 +28,7 @@ export default function Services() {
         <h1>{meta.title}</h1>
         <p className="mt-4 text-reading">{meta.lead}</p>
         <div className="mt-6 flex flex-wrap items-center gap-6">
-          <Link
+          <Link viewTransition
             to={`${urlFor('contact', lang)}?motivo=project`}
             className="inline-flex min-h-control items-center rounded-full bg-primary px-6 text-primary-foreground no-underline hover:bg-primary-hover hover:text-primary-foreground"
           >
@@ -41,9 +41,9 @@ export default function Services() {
       </header>
 
       {/* Las mismas columnas que un caso: índice a un lado y lectura al centro. */}
-      <div className="relative mx-auto mt-10 grid max-w-reading gap-10 lg:max-w-none lg:grid-cols-[minmax(0,1fr)_minmax(0,var(--container-reading))_minmax(0,1fr)]">
+      <div className="relative mt-10 with-index">
         <PageIndex label={meta.indexLabel} title={meta.indexTitle} entries={tableOfContents} />
-        <div>
+        <div className="reveal-children">
           <Body components={mdxStyles} />
         </div>
       </div>

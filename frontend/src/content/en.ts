@@ -93,6 +93,8 @@ export const en: typeof es = {
     showAll: 'See all',
   },
   home: {
+    indexLabel: 'Sections of Home',
+    indexTitle: 'On this page',
     pageTitle: 'Software Engineer in Chile | Felipe Narea',
     title: 'I turn complex business rules into software',
     lead: 'As an IT consultant, I develop custom software, integrate systems and automate processes, with AI when it adds value.',

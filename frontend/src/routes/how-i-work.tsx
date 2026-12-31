@@ -32,9 +32,9 @@ export default function HowIWork() {
       </header>
 
       {/* Las mismas columnas que un caso: índice a un lado y lectura al centro. */}
-      <div className="relative mx-auto mt-10 grid max-w-reading gap-10 lg:max-w-none lg:grid-cols-[minmax(0,1fr)_minmax(0,var(--container-reading))_minmax(0,1fr)]">
+      <div className="relative mt-10 with-index">
         <PageIndex label={meta.indexLabel} title={meta.indexTitle} entries={tableOfContents} />
-        <div>
+        <div className="reveal-children">
           <Body components={mdxStyles} />
         </div>
       </div>

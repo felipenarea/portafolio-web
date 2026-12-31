@@ -30,7 +30,7 @@ export default function LanguageRedirect() {
       <ul>
         {langs.map((lang) => (
           <li key={lang}>
-            <Link to={urlFor('home', lang)} lang={lang}>
+            <Link viewTransition to={urlFor('home', lang)} lang={lang}>
               {texts[lang].languageName}
             </Link>
           </li>

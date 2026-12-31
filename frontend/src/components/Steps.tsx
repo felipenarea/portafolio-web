@@ -9,7 +9,7 @@ export default function Steps({ items, labels }: Props) {
     // role="list": sin viñetas, Safari deja de anunciarla como lista.
     <ol
       role="list"
-      className="mt-4 bg-(image:--gradient-edge) bg-size-[4px_100%] bg-left bg-no-repeat pl-6"
+      className="draw-edge mt-4 bg-(image:--gradient-edge) bg-size-[4px_100%] bg-top-left bg-no-repeat pl-6"
     >
       {items.map((item, index) => (
         <li key={item.title} className="grid grid-cols-[40px_minmax(0,1fr)] border-t py-4 first:border-t-0">

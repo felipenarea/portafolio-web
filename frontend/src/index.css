@@ -48,6 +48,7 @@
   --gradient: linear-gradient(90deg, #5c0d33, #9a1740, #d53b4a);
   --gradient-edge: linear-gradient(#5c0d33, #9a1740, #d53b4a);
   --wash: linear-gradient(90deg, rgb(92 13 51 / 0.07), rgb(154 23 64 / 0.1), rgb(213 59 74 / 0.13));
+  /* Red de Inicio: tenue para que el texto conserve 4,5:1 cuando pasa por detrás */
 }
 
 .dark {
@@ -68,6 +69,15 @@
   --destructive: #ffb4a8;
   --success: #8fd6ae;
   --wash: linear-gradient(90deg, rgb(92 13 51 / 0.5), rgb(154 23 64 / 0.4), rgb(213 59 74 / 0.28));
+}
+
+/* ---------- Movimiento (D66) ---------- */
+/* En :root y no en @theme: así existen siempre, aunque ninguna clase las use todavía */
+:root {
+  --duration-feedback: 200ms; /* respuesta a una acción */
+  --duration-enter: 500ms; /* algo que aparece */
+  --stagger: 60ms; /* separación entre elementos de una cascada */
+  --rise-distance: 24px; /* cuánto sube lo que aparece */
 }
 
 /* ---------- Escalas (D22). "initial" borra las de Tailwind ---------- */
@@ -111,12 +121,159 @@
   --container-page: 1120px;
 
   /* Entrada de las tarjetas. Se usa con motion-safe: */
-  --animate-rise: rise 0.5s ease-out both;
+  --animate-rise: rise var(--duration-enter) ease-out both;
 
   @keyframes rise {
     from {
       opacity: 0;
-      translate: 0 24px;
+      translate: 0 var(--rise-distance);
+    }
+  }
+
+  /* Entrada del texto principal: se desplaza sin partir transparente, así el
+     navegador lo cuenta como pintado desde el primer cuadro (LCP) */
+  --animate-slide: slide var(--duration-enter) ease-out both;
+
+  @keyframes slide {
+    from {
+      translate: 0 var(--rise-distance);
+    }
+  }
+
+  /* Entrada desde arriba, para la cabecera */
+  --animate-drop: drop var(--duration-enter) ease-out both;
+
+  @keyframes drop {
+    from {
+      opacity: 0;
+      translate: 0 calc(-1 * var(--rise-distance));
+    }
+  }
+
+  /* Aparición sin desplazarse, para el velo */
+  --animate-appear: appear var(--duration-enter) ease-out both;
+
+  /* El menú del teléfono se despliega de arriba hacia abajo. Sin relleno final:
+     al terminar no queda ningún recorte que tape el foco */
+  --animate-unfold: unfold var(--duration-feedback) ease-out;
+
+  @keyframes unfold {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /* Red de Inicio (D67): recorre una V sobre el encabezado, ida y vuelta */
+  --animate-net-line: net-line 500ms ease-out both;
+  --animate-net-node: net-node 500ms ease-out both;
+  --animate-net-signal: net-signal 4s linear infinite both;
+  --animate-net-halo: net-halo 4s ease-out infinite;
+
+  --animate-net-spin: net-spin 24s linear infinite;
+  --animate-net-down: net-down 9s ease-in-out infinite;
+  --animate-net-alt: net-alt 9s ease-in-out infinite;
+
+  @keyframes net-spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+
+  @keyframes net-down {
+    50%,
+    68% {
+      opacity: 0.15;
+    }
+    42%,
+    76% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes net-alt {
+    42%,
+    76% {
+      opacity: 0;
+    }
+    50%,
+    68% {
+      opacity: 0.9;
+    }
+  }
+
+  --animate-net-glow: net-glow 12s linear infinite;
+  --animate-net-pulse: net-pulse 12s linear infinite;
+
+  @keyframes net-glow {
+    0%,
+    28%,
+    100% {
+      opacity: 0;
+    }
+    4%,
+    18% {
+      opacity: 0.45;
+    }
+  }
+
+  @keyframes net-pulse {
+    0% {
+      stroke-dashoffset: 8;
+      opacity: 1;
+    }
+    18% {
+      stroke-dashoffset: -100;
+      opacity: 1;
+    }
+    19%,
+    100% {
+      stroke-dashoffset: -100;
+      opacity: 0;
+    }
+  }
+
+  @keyframes net-line {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+
+  @keyframes net-node {
+    from {
+      scale: 0;
+    }
+    70% {
+      scale: 1.6;
+    }
+  }
+
+  @keyframes net-signal {
+    from {
+      stroke-dashoffset: 10;
+    }
+    to {
+      stroke-dashoffset: -100;
+    }
+  }
+
+  @keyframes net-halo {
+    0% {
+      opacity: 0.9;
+      scale: 1;
+    }
+    22%,
+    100% {
+      opacity: 0;
+      scale: 3.2;
     }
   }
 
@@ -168,6 +325,122 @@
 
 @utility bg-wash {
   background-image: var(--wash);
+}
+
+/* Turno en una cascada: stagger-2 espera dos separaciones antes de entrar */
+@utility stagger-* {
+  animation-delay: calc(var(--stagger) * --value(integer));
+}
+
+/* Aparición al bajar (D66). El avance lo marca el desplazamiento: entra mientras
+   recorre los primeros 96 px de la pantalla. Sin soporte del navegador, con
+   movimiento reducido o al imprimir, el contenido se ve quieto y completo */
+@utility reveal {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: rise linear both;
+      /* Después de animation, que si no la reinicia */
+      animation-timeline: view();
+      animation-range: entry 0px entry --spacing(24);
+
+      /* Lo que tiene el foco del teclado nunca queda transparente */
+      &:focus-within {
+        animation: none;
+      }
+    }
+  }
+}
+
+/* Cada hijo aparece por su cuenta; en una lista, cada elemento y no la lista entera */
+@utility reveal-children {
+  & > :not(dl, ol, ul),
+  & > :is(dl, ol, ul) > * {
+    @apply reveal;
+  }
+}
+
+/* El filo de las etapas se dibuja al ritmo de la lectura */
+@utility draw-edge {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: draw-edge linear both;
+      animation-timeline: view();
+      animation-range: entry-crossing 0% entry-crossing calc(100% + --spacing(24));
+    }
+  }
+}
+
+@keyframes draw-edge {
+  from {
+    background-size: 4px 0%;
+  }
+}
+
+/* Línea de avance de lectura (D24). Va en la cabecera y solo se dibuja si la
+   página tiene un elemento con data-reading. Llega al final con la página */
+@utility reading-progress {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      body:has([data-reading]) &::after {
+        content: '';
+        position: absolute;
+        inset: auto 0 0;
+        height: --spacing(1);
+        background-image: var(--gradient);
+        transform-origin: left;
+        /* Sin nada que desplazar, la animación no actúa y la línea no se ve */
+        scale: 0 1;
+        animation: read linear both;
+        animation-timeline: scroll(root);
+        pointer-events: none;
+      }
+    }
+  }
+}
+
+@keyframes read {
+  to {
+    scale: 1 1;
+  }
+}
+
+/* Páginas con índice: columna de lectura al centro e índice a la izquierda. En computador
+   usa todo el ancho de la ventana y el índice no parte sus títulos; si no caben, la
+   lectura se corre a la derecha. */
+@utility with-index {
+  display: grid;
+  gap: --spacing(10);
+  max-width: var(--container-reading);
+  margin-inline: auto;
+
+  @variant lg {
+    max-width: none;
+    margin-inline: calc(50% - 50vw);
+    padding-inline: --spacing(6);
+    grid-template-columns: minmax(max-content, 1fr) minmax(0, var(--container-reading)) minmax(0, 1fr);
+  }
+}
+
+/* Dibujo que se traza al bajar (D67). Los trazos usan pathLength="1" */
+@utility trace {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      view-timeline-name: --trace;
+
+      & path {
+        stroke-dasharray: 1;
+        animation: trace linear both;
+        animation-timeline: --trace;
+        animation-range: entry 0% cover 40%;
+      }
+    }
+  }
+}
+
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
 }
 
 /* Velo tras los encabezados (D24): nace arriba y se disuelve sobre lo que sigue */
@@ -274,6 +547,34 @@
   .bg-brand :focus-visible,
   footer :focus-visible {
     outline-color: #ffffff;
+  }
+
+  /* Respuesta de los botones (D66). rounded-full es solo de botones (D22) */
+  :is(a, button).rounded-full {
+    transition-property: translate, background-color;
+    transition-duration: var(--duration-feedback);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :is(a, button).rounded-full:active {
+      translate: 0 1px;
+    }
+  }
+
+  /* Fundido entre páginas. Cada enlace lo pide con la propiedad viewTransition */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: var(--duration-feedback);
+  }
+
+  /* Aparte de la regla de abajo: * no alcanza a estas capas, y un navegador que
+     no las conozca descartaría la lista de selectores entera */
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
   }
 
   /* Con movimiento reducido no se anima nada */

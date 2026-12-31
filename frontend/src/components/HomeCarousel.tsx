@@ -60,7 +60,8 @@ export default function HomeCarousel({ lang }: { lang: Lang }) {
       aria-roledescription={carousel.role}
       // Sin JavaScript (o antes de que cargue) las tarjetas se deslizan a mano.
       // Desde tablet sale de la columna y ocupa todo el ancho de la ventana.
-      className={cn('md:mx-[calc(50%-50vw)]', !api && '[&>[data-slot=carousel-content]]:overflow-x-auto')}
+      // Cierra la cascada de entrada de Inicio (turno 5).
+      className={cn('md:mx-[calc(50%-50vw)] [&>[data-slot=carousel-content]]:-my-4 [&>[data-slot=carousel-content]]:py-4 motion-safe:animate-rise motion-safe:stagger-5', !api && '[&>[data-slot=carousel-content]]:overflow-x-auto')}
     >
       {/* Una sola tarjeta no se desliza: se centra a mano. */}
       <CarouselContent className={cn('-mx-2', !several && 'justify-center')}>

@@ -101,7 +101,7 @@ export default function ContactForm() {
         <CircleCheck size={40} className="mb-4 text-success" aria-hidden="true" />
         <h2 className="mb-2">{t.sentTitle}</h2>
         <p className="text-reading">{t.sentText}</p>
-        <Link to={urlFor('projects', lang)} className={`${button} mt-6 no-underline hover:text-primary-foreground`}>
+        <Link viewTransition to={urlFor('projects', lang)} className={`${button} mt-6 no-underline hover:text-primary-foreground`}>
           <span className="underline-slide">{t.seeProjects}</span>
         </Link>
       </div>
@@ -159,7 +159,7 @@ export default function ContactForm() {
       </div>
 
       <p className="text-muted-foreground">
-        {t.privacy} <Link to={urlFor('privacy', lang)}>{pages.privacy}</Link>
+        {t.privacy} <Link viewTransition to={urlFor('privacy', lang)}>{pages.privacy}</Link>
       </p>
 
       <div>
