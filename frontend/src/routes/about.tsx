@@ -2,6 +2,7 @@ import type { MDXComponents } from 'mdx/types'
 import { useLocation } from 'react-router'
 import ContactBand from '../components/ContactBand.tsx'
 import Row from '../components/Row.tsx'
+import Seo from '../components/Seo.tsx'
 import { about } from '../content/about/about.ts'
 import { texts } from '../content/texts.ts'
 import { langFromUrl } from '../lib/urls.ts'
@@ -20,8 +21,7 @@ export default function About() {
 
   return (
     <article className="mx-auto max-w-reading">
-      <title>{`${meta.title} · ${brand}`}</title>
-      <meta name="description" content={meta.lead} />
+      <Seo title={`${meta.title} · ${brand}`} description={meta.lead} />
 
       {/* En columna el símbolo queda arriba del título; desde md, a su derecha. */}
       <header className="veil flex flex-col-reverse items-start gap-4 py-10 md:flex-row md:items-center md:justify-between md:gap-10">

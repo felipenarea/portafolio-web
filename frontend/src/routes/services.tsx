@@ -3,9 +3,9 @@ import { Link, useLocation } from 'react-router'
 import ContactBand from '../components/ContactBand.tsx'
 import PageIndex from '../components/PageIndex.tsx'
 import ResponsiveTable from '../components/ResponsiveTable.tsx'
+import Seo from '../components/Seo.tsx'
 import Steps from '../components/Steps.tsx'
 import { services } from '../content/services/services.ts'
-import { texts } from '../content/texts.ts'
 import { langFromUrl, urlFor } from '../lib/urls.ts'
 
 // Cómo se ve cada etiqueta que sale del MDX.
@@ -18,13 +18,11 @@ const mdxStyles: MDXComponents = {
 
 export default function Services() {
   const lang = langFromUrl(useLocation().pathname)
-  const { brand, pages } = texts[lang]
   const { default: Body, meta, tableOfContents } = services[lang]
 
   return (
     <article>
-      <title>{`${pages.services} · ${brand}`}</title>
-      <meta name="description" content={meta.lead} />
+      <Seo title={meta.pageTitle} description={meta.lead} />
 
       <header className="veil mx-auto max-w-reading py-10">
         <h1>{meta.title}</h1>

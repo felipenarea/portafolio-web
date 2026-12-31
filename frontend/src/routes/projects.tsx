@@ -1,6 +1,7 @@
 import { useLocation } from 'react-router'
 import ContactBand from '../components/ContactBand.tsx'
 import FeatureCard from '../components/FeatureCard.tsx'
+import Seo from '../components/Seo.tsx'
 import { cases } from '../content/cases/cases.ts'
 import { texts } from '../content/texts.ts'
 import { langFromUrl, urlFor } from '../lib/urls.ts'
@@ -11,8 +12,7 @@ export default function Projects() {
 
   return (
     <>
-      <title>{`${pages.projects} · ${brand}`}</title>
-      <meta name="description" content={projectsPage.lead} />
+      <Seo title={`${pages.projects} · ${brand}`} description={projectsPage.lead} />
 
       <header className="veil mx-auto max-w-reading py-10">
         <h1>{pages.projects}</h1>

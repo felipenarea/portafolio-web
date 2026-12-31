@@ -1,5 +1,7 @@
 import { useEffect } from 'react'
 import { Link, useNavigate } from 'react-router'
+import Seo from '../components/Seo.tsx'
+import SiteIdentity from '../components/SiteIdentity.tsx'
 import { texts } from '../content/texts.ts'
 import { langs, urlFor, type Lang } from '../lib/urls.ts'
 
@@ -23,7 +25,8 @@ export default function LanguageRedirect() {
   // Sin JavaScript quedan los dos enlaces.
   return (
     <div className="mx-auto max-w-reading py-10">
-      <title>{texts.en.brand}</title>
+      <Seo title={texts.en.home.pageTitle} description={texts.en.home.description} />
+      <SiteIdentity lang="en" />
       <ul>
         {langs.map((lang) => (
           <li key={lang}>

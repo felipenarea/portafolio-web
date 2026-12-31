@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { useLocation } from 'react-router'
 import ContactBand from '../components/ContactBand.tsx'
 import EmptyState from '../components/EmptyState.tsx'
+import Seo from '../components/Seo.tsx'
 import StackCard from '../components/StackCard.tsx'
 import StackSearch from '../components/StackSearch.tsx'
 import { cases } from '../content/cases/cases.ts'
@@ -51,8 +52,7 @@ export default function Stack() {
 
   return (
     <>
-      <title>{`${pages.stack} · ${brand}`}</title>
-      <meta name="description" content={stackPage.lead} />
+      <Seo title={`${pages.stack} · ${brand}`} description={stackPage.lead} />
 
       <header className="veil mx-auto max-w-reading py-10">
         <h1>{pages.stack}</h1>

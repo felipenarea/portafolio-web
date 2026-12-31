@@ -5,5 +5,5 @@ export default {
   appDirectory: 'src',
   // Sin servidor de React: el resultado son archivos que sirve Caddy.
   ssr: false,
-  prerender: ['/', ...langs.flatMap((lang) => pageIds.map((page) => urlFor(page, lang)))],
+  prerender: ['/', '/sitemap.xml', '/robots.txt', ...langs.flatMap((lang) => pageIds.map((page) => urlFor(page, lang)))],
 } satisfies Config

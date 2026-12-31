@@ -14,13 +14,13 @@ Quien llega a Inicio lee un título y dos bloques fijos, y no encuentra una pres
 2. Un carrusel que reemplaza los bloques "Caso principal" y "También". Cada tarjeta lleva a un proyecto o a una página.
 3. Una lista única que dice qué tarjetas aparecen y en qué orden.
 4. Avance automático con botón de pausa, flechas, teclado y deslizamiento con el dedo. Usa el componente Carousel de shadcn/ui.
-5. Una imagen opcional en cada tarjeta. Mientras no existan las definitivas, se programa con las de prueba de `frontend/public/images/tarjetas/`.
+5. Un resultado destacado en cada tarjeta, sin imágenes (D61).
 
 **Fuera de alcance, y por qué:**
 
 | Qué | Motivo |
 |---|---|
-| Vista previa al compartir un enlace | Ya es un requisito del sprint 2, "Verse bien al compartir un enlace". Las imágenes de las tarjetas, de 1200×630, quedan listas para reutilizarse ahí |
+| Vista previa al compartir un enlace | Ya es un requisito del sprint 2, "Verse bien al compartir un enlace" |
 | Carrusel en otras páginas | Solo Inicio lo necesita hoy |
 | Editar las tarjetas desde un panel | Solo edita el autor, que usa Git |
 
@@ -36,8 +36,6 @@ La lista de tarjetas vive en `frontend/src/content/`. Cada tarjeta declara:
 | `label`, `title`, `text`, `link` | Sí, en los dos idiomas | Textos de la tarjeta |
 | `draft` | No | La página aún no tiene contenido: la tarjeta solo se ve en desarrollo |
 | `figure`, `figureLabel` | No, van con los textos porque cambian con el idioma | Cifra destacada con el degradado, como "8 de 8" del caso principal |
-| `image` | No | Archivo de `frontend/public/images/`, en PNG, JPG o WebP de 1200×630, el formato que sirve también para compartir |
-| `imageAlt` | Si hay imagen, en los dos idiomas | Texto alternativo |
 
 Si falta un texto en un idioma, la compilación falla.
 
@@ -51,7 +49,7 @@ No aplica.
 
 **Componente:** Carousel de shadcn/ui, que funciona sobre la librería Embla, con su complemento de avance automático. Sus piezas viven en `frontend/src/components/ui/` y no se modifican (D19): se ajustan desde quien las usa.
 
-Orden de Inicio: encabezado, carrusel, presentación, negocios, título profesional, "Actualmente" y contacto.
+Orden de Inicio (D65): encabezado, carrusel, presentación, rubros, preguntas que resuelve, qué puede hacer la IA, cuándo usarla, trabajo en pareja con IA, título profesional y contacto. "Actualmente" se quitó (D64).
 
 | Vista | Cargando | Vacío | Error | Con datos |
 |---|---|---|---|---|
@@ -73,8 +71,7 @@ Orden de Inicio: encabezado, carrusel, presentación, negocios, título profesio
 |---|---|
 | Una sola tarjeta | No hay flechas, pausa ni avance |
 | Tarjeta hacia una página sin construir | Se marca `draft`: se ve al programar y no en el sitio publicado |
-| Tarjeta sin imagen | El texto ocupa todo el ancho |
-| Imágenes pesadas | Las que no se ven se cargan después, para no afectar la carga en el teléfono |
+| Tarjeta sin resultado | El texto ocupa todo el ancho |
 | Textos de largo distinto | Todas las tarjetas tienen el alto de la más alta, para que la página no salte |
 | Cambio de idioma | Mismas tarjetas y orden, con sus textos y direcciones |
 | Lector de pantalla | Anuncia la posición ("2 de 4"). No anuncia los cambios automáticos |

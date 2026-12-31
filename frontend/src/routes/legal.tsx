@@ -2,6 +2,7 @@ import type { MDXComponents } from 'mdx/types'
 import { useLocation } from 'react-router'
 import PageIndex from '../components/PageIndex.tsx'
 import ResponsiveTable from '../components/ResponsiveTable.tsx'
+import Seo from '../components/Seo.tsx'
 import { legal, type LegalPage } from '../content/legal/legal.ts'
 import { texts } from '../content/texts.ts'
 import { langFromUrl, urlFor } from '../lib/urls.ts'
@@ -22,8 +23,7 @@ export default function Legal() {
 
   return (
     <article>
-      <title>{`${meta.title} · ${brand}`}</title>
-      <meta name="description" content={meta.lead} />
+      <Seo title={`${meta.title} · ${brand}`} description={meta.lead} />
 
       <header className="veil mx-auto max-w-reading py-10">
         <h1>{meta.title}</h1>
