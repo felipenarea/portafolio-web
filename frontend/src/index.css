@@ -431,7 +431,8 @@
         stroke-dasharray: 1;
         animation: trace linear both;
         animation-timeline: --trace;
-        animation-range: entry 0% cover 40%;
+        /* Termina temprano: a medio trazar, parece que al dibujo le falta una línea */
+        animation-range: entry 0% cover 25%;
       }
     }
   }
