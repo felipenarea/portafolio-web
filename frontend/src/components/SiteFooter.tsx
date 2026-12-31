@@ -1,9 +1,9 @@
 import { Link, useLocation } from 'react-router'
 import { texts } from '../content/texts.ts'
+import { linkedIn } from '../lib/links.ts'
 import { langFromUrl, urlFor } from '../lib/urls.ts'
 import LinkedInIcon from './LinkedInIcon.tsx'
 
-const linkedIn = 'https://www.linkedin.com/in/felipe-narea-gago-9b3b81200/'
 const linkClass = 'inline-flex min-h-control items-center text-primary-foreground hover:text-primary-foreground active:text-primary-foreground'
 
 export default function SiteFooter() {
