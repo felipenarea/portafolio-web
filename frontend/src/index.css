@@ -46,6 +46,7 @@
 
   /* Degradado, igual en los dos temas. Solo en los lugares de D23 y D24 */
   --gradient: linear-gradient(90deg, #5c0d33, #9a1740, #d53b4a);
+  --gradient-edge: linear-gradient(#5c0d33, #9a1740, #d53b4a);
   --wash: linear-gradient(90deg, rgb(92 13 51 / 0.07), rgb(154 23 64 / 0.1), rgb(213 59 74 / 0.13));
 }
 

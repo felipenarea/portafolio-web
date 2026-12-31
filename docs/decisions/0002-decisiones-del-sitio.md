@@ -66,6 +66,7 @@ El objetivo cambió: el sitio se dirige primero a empresas con equipo de desarro
 | D54 | La cifra con degradado va en toda tarjeta de caso. **Amplía D23** | Toda tarjeta de caso con una cifra la muestra sobre el degradado | La cifra solo en el caso principal | "Pone lo del 93% de precision en la tarjeta izquierda como el proyecto de tesis" |
 | D55 | Siluetas de logos y movimiento en las tarjetas de Stack | Cada tarjeta lleva el logo en silueta, según el tema. Las librerías usan el de su lenguaje. Las tarjetas entran en cascada, suben con el cursor y solo una se abre a la vez | Iconos de concepto de Lucide | "que sea de estetica de silueta simplemente. Ademas algo de movimiento a la pagina, un hoover sobre la carta completa que sea notable" |
 | D56 | Sobre mí sin fotografías | La página Sobre mí se publica sin fotos y sin espacios reservados para ellas | Los dos espacios opcionales del diseño | "No incluire foto sobre mi" |
+| D57 | Cómo trabajo en generalidades | La página cuenta cómo actúa el autor, sin casos específicos de trabajos anteriores | Contar un desacuerdo y una emergencia reales, sin nombres | "Prefiero no contar casos especificos, solo generalidades que sean buena forma de publicitarme" |
 
 ## Patrones
 
