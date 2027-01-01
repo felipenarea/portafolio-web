@@ -82,6 +82,7 @@ El objetivo cambió: el sitio se dirige primero a empresas con equipo de desarro
 | D70 | Red de Inicio. **Modifica D68** | Se construye al cargar y transmite señales sin parar, fuera del texto y sin botón de pausa | La red en V, nodos que siguen el cursor, y detenerla antes de 5 segundos | "La animacion A debe ser constante" y "no necesito el boton". Se acepta que no cumple WCAG 2.2.2 |
 | D71 | Dibujo del encabezado de Inicio. **Modifica D70** | Sistema distribuido asimétrico: malla a la izquierda, arquitectura a la derecha y dos puentes que se encienden solo al pasar una señal. Bajo 1200 px de ancho no se muestra | Red única a la derecha, núcleo con satélites, dibujos sueltos a la izquierda | "algo de asimetria estaria bien, aunque manteniendo un equilibrio visual" |
 | D72 | La red acompaña los títulos de todo el sitio. **Modifica D71** | En todas las páginas salvo Privacidad, Términos y Contacto, con cabeceras más altas para mantener su tamaño | Encoger la red en cada página | "Agrandemos las cabeceras para mantener el tamaño del grafo-red" |
+| D73 | La sección actual del índice va sobre el degradado. **Modifica D23** | La entrada actual de todo índice se rellena con el degradado | Barra lateral y color de enlace | "me gustaria que rellene el espacio del titulo con el degradado establecido para destacarlo" |
 
 ## Patrones
 

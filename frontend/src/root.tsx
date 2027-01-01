@@ -1,11 +1,16 @@
 import type { ReactNode } from 'react'
-import { Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation } from 'react-router'
+import { Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation, type Location } from 'react-router'
 import { NetworkBackground } from './components/HomeArt.tsx'
 import SiteFooter from './components/SiteFooter.tsx'
 import SiteHeader from './components/SiteHeader.tsx'
 import './index.css'
 import { applySavedTheme } from './lib/theme.ts'
 import { langFromUrl, pageFromUrl, type PageId } from './lib/urls.ts'
+
+// Un enlace a una sección (#…) crea una entrada sin clave propia. Todas compartían «default», y
+// React Router devolvía a la posición guardada en vez de ir a la sección. Con una clave nueva
+// cada vez no encuentra ninguna, y va a la sección.
+const scrollKey = ({ key, hash }: Location) => (key === 'default' && hash ? `${hash}-${Math.random()}` : key)
 
 // El molde HTML de todas las páginas.
 export function Layout({ children }: { children: ReactNode }) {
@@ -31,7 +36,7 @@ export function Layout({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
-        <ScrollRestoration />
+        <ScrollRestoration getKey={scrollKey} />
         <Scripts />
       </body>
     </html>
