@@ -13,6 +13,9 @@ const mdxStyles: MDXComponents = {
   Entry,
   h2: (props) => <h2 className="mt-16 mb-2 first:mt-10" {...props} />,
   p: (props) => <p className="mt-2 text-reading" {...props} />,
+  // Solo las listas escritas con guiones: un <ul> escrito a mano en el MDX conserva sus clases.
+  ul: (props) => <ul className="mt-4 list-disc pl-6 text-reading" {...props} />,
+  li: (props) => <li className="mt-2" {...props} />,
   a: ({ href = '', children }) => (
     <Link viewTransition to={href} className="inline-flex min-h-control items-center">
       {children}
@@ -22,12 +25,12 @@ const mdxStyles: MDXComponents = {
 
 export default function Experience() {
   const lang = langFromUrl(useLocation().pathname)
-  const { brand, home } = texts[lang]
+  const { home } = texts[lang]
   const { default: Body, meta } = experience[lang]
 
   return (
     <article className="mx-auto max-w-reading">
-      <Seo title={`${meta.title} · ${brand}`} description={meta.lead} />
+      <Seo title={meta.pageTitle} description={meta.lead} />
 
       <header className="veil py-10 min-[1200px]:net-header">
         <h1>{meta.title}</h1>
