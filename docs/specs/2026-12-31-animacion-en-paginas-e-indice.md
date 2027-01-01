@@ -20,7 +20,7 @@ La red de Inicio desaparece al cambiar de página y el sitio pierde su continuid
 ## Enfoque técnico
 
 - La red se monta una sola vez en `root.tsx`, fuera de la página. Así React no la desmonta al navegar.
-- Tiene su propio `view-transition-name`, para que el fundido de la página no la afecte.
+- Se funde con el resto de la página, sin `view-transition-name` propio: una capa aparte la sacaba de debajo del velo y producía un destello al navegar (corregido el 1 de enero de 2027).
 - Todas las cabeceras con red reservan el mismo alto y usan la columna de lectura. La red queda del mismo tamaño y en el mismo lugar, sin tapar contenido.
 - El título y la bajada quedan centrados en el alto reservado.
 - El índice marca su enlace con `aria-current="location"`. Los estilos salen de ese atributo.
