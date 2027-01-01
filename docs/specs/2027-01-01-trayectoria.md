@@ -16,9 +16,10 @@ Trayectoria dice dónde trabajó el autor, pero no qué logró. Quien la lee deb
   - Idiomas. Una tecnología usada solo en ensayos se nombra dentro del logro donde se usó, y el texto lo dice.
   - Título de la pestaña con "Ingeniero Civil Informático" (D62).
   - Los mismos datos en español e inglés.
+  - Los dos CV en PDF, con los mismos cargos, logros y tecnologías (D76).
+  - FreeBreath, el proyecto de la Feria de Software, y una sección breve con las tecnologías de uso académico o de microproyectos, que dice ese nivel (D76).
+  - El certificado Front-End de Meta, con el estado "En curso".
 - Fuera de alcance, y por qué:
-  - Cambiar los CV en PDF: se publican como los usa el autor (D63).
-  - El certificado que figura en el CV y no está terminado: la página muestra solo los terminados.
   - Un caso a fondo sobre la migración a la nube: necesita su propia especificación.
   - Filtros, pestañas o logros plegables: son cuatro empleos y esconderían lo importante.
 
@@ -29,9 +30,10 @@ Los textos y su respaldo están en Notion, en [Experiencia profesional](https://
 Reglas:
 
 - Una idea por logro y cinco líneas como máximo en computador. Eran dos hasta el 01-01-2027, cuando el autor decidió conservar los textos aprobados.
+- Tercera persona del singular, formal y en presente, también en los empleos terminados (D77).
 - Una estimación dice quién la hizo. Lo hecho en equipo se dice.
 - Solo fechas, sin calcular años de experiencia.
-- Cada palabra clave aparece dentro de un logro o de las tecnologías de un empleo, nunca en una lista suelta para buscadores.
+- Cada palabra clave aparece dentro de un logro o de las tecnologías de un empleo, nunca en una lista suelta para buscadores. La excepción es "Otras tecnologías", que indica el nivel de uso (D76).
 
 ## Enfoque técnico
 
@@ -64,7 +66,7 @@ Nada carga datos: cargando, vacío y error no aplican.
 - Empleo sin logros aprobados: muestra cargo, empresa y fechas.
 - Lista larga de tecnologías: pasa a la línea siguiente.
 - Nombres en inglés dentro del texto en español, como cargos o cursos: se marcan con `lang="en"` cuando son frases.
-- El CV y la página difieren en cargos y en un certificado: es una diferencia aceptada, y TAR-32 debe recogerla.
+- El CV conserva datos que la página no muestra, como el debate y las habilidades. Los cargos, logros y tecnologías de cada empleo coinciden (D76).
 
 ## Cómo se comprueba
 
