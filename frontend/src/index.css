@@ -585,6 +585,11 @@
     animation: none;
   }
 
+  /* La red no viaja desde donde quedó la página anterior: está anclada arriba */
+  ::view-transition-group(network) {
+    animation: none;
+  }
+
   /* Aparte de la regla de abajo: * no alcanza a estas capas, y un navegador que
      no las conozca descartaría la lista de selectores entera */
   @media (prefers-reduced-motion: reduce) {

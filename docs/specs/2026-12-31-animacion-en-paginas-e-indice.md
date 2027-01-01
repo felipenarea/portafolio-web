@@ -11,7 +11,7 @@ La red de Inicio desaparece al cambiar de página y el sitio pierde su continuid
 - Incluye:
   - La red de Inicio alrededor del título en todas las páginas, salvo Privacidad, Términos y Contacto.
   - La red no se vuelve a construir al cambiar de página. El fundido actual se mantiene.
-  - En todos los índices existentes, se destaca el último título que ya apareció en pantalla. Incluye Privacidad y Términos.
+  - En todos los índices existentes, se destaca el último título que llegó bajo el encabezado. Al fondo de la página, el de la sección elegida. Incluye Privacidad y Términos.
 - Fuera de alcance, y por qué:
   - La red en teléfono y tableta: sigue apareciendo solo desde 1200 px (D70).
   - Índices nuevos en Proyectos, Stack, Sobre mí y Trayectoria: no se pidieron.
@@ -42,14 +42,14 @@ Nada carga datos: cargando, vacío y error no aplican.
 | Pieza | Computador (desde 1200 px) | Teléfono y tableta |
 |---|---|---|
 | Red | A los lados del título | No aparece |
-| Índice | La sección actual se ve en color de enlace y con una barra | Se destaca al abrir el índice plegado |
+| Índice | La sección actual va sobre el degradado (D73) | Se destaca al abrir el índice plegado |
 
 ## Casos borde
 
 - Movimiento reducido: la red queda quieta y no hay fundido.
 - Sin JavaScript: la red se ve y el índice no destaca nada.
-- Antes de que aparezca el primer título: el índice no destaca nada.
-- Sección más alta que la pantalla: sigue destacada hasta que aparezca el título siguiente.
+- Antes de que el primer título llegue bajo el encabezado: el índice no destaca nada.
+- Sección más alta que la pantalla: sigue destacada hasta que el título siguiente llegue bajo el encabezado.
 - Entrar por un enlace a una sección: el índice marca según lo que se ve.
 - Accesibilidad: la red en movimiento constante no cumple WCAG 2.2.2 (D70), y ahora en más páginas.
 
@@ -60,7 +60,7 @@ Nada carga datos: cargando, vacío y error no aplican.
 | Red | Aparece en las páginas incluidas y no en las tres excluidas | Recorrido en los dos idiomas a 1280 px |
 | Continuidad | Al navegar no parpadea ni se reconstruye | Revisión en Chrome |
 | Espacio | No pasa por detrás de textos ni tarjetas, sin desplazamiento horizontal | Capturas a 1199, 1200 y 1280 px, dos temas |
-| Índice | Destaca el último título visible | Recorrido de cada página con índice |
+| Índice | Destaca la sección que se lee | Recorrido de cada página con índice |
 | Calidad | Sin errores nuevos | `npm run build` y `npm run lint` |
 
 ## Tareas
