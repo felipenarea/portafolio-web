@@ -83,6 +83,8 @@ El objetivo cambió: el sitio se dirige primero a empresas con equipo de desarro
 | D71 | Dibujo del encabezado de Inicio. **Modifica D70** | Sistema distribuido asimétrico: malla a la izquierda, arquitectura a la derecha y dos puentes que se encienden solo al pasar una señal. Bajo 1200 px de ancho no se muestra | Red única a la derecha, núcleo con satélites, dibujos sueltos a la izquierda | "algo de asimetria estaria bien, aunque manteniendo un equilibrio visual" |
 | D72 | La red acompaña los títulos de todo el sitio. **Modifica D71** | En todas las páginas salvo Privacidad, Términos y Contacto, con cabeceras más altas para mantener su tamaño | Encoger la red en cada página | "Agrandemos las cabeceras para mantener el tamaño del grafo-red" |
 | D73 | La sección actual del índice va sobre el degradado. **Modifica D23** | La entrada actual de todo índice se rellena con el degradado | Barra lateral y color de enlace | "me gustaria que rellene el espacio del titulo con el degradado establecido para destacarlo" |
+| D74 | Trayectoria muestra logros específicos, solo profesionales | Cada empleo puede mostrar responsabilidades, logros y tecnologías con datos específicos, sin información interna de las empresas | Función en general sin cifras, o logros sin cifras | "mantener informacion de logros estrictamente profesional" |
+| D75 | Cuántas tareas pueden estar en curso | Sin máximo | Máximo de dos tareas a la vez | La regla "es anticuada" |
 
 ## Patrones
 
