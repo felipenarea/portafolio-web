@@ -87,6 +87,7 @@ El objetivo cambió: el sitio se dirige primero a empresas con equipo de desarro
 | D75 | Cuántas tareas pueden estar en curso | Sin máximo | Máximo de dos tareas a la vez | La regla "es anticuada" |
 | D76 | El CV coincide con Trayectoria. **Reemplaza D63** | Los dos CV usan los cargos, logros y tecnologías de la página. Las tecnologías de uso académico o de microproyectos se muestran con ese nivel | Publicar el CV como lo usaba el autor | "para coincidir lo que dice trayectoria" |
 | D77 | Voz de Trayectoria y del CV | Tercera persona del singular, formal y en presente, también en los empleos terminados | Primera persona en pasado, o pasado en los empleos terminados | "como estaba el CV original" |
+| D78 | Cómo trabajo responde preguntas e incluye una recomendación. **Complementa D57** | El método en cinco pasos y nueve preguntas con respuestas breves, sin tablas. Una frase de una carta de recomendación, publicada con permiso | Conservar los temas y mejorar la redacción, o separar empresas y clientes independientes | "respuestas cortas o textos directos a responder dudas comunes" |
 
 ## Patrones
 
