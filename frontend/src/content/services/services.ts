@@ -7,12 +7,13 @@ type ServicesFile = {
   meta: {
     pageTitle: string
     title: string
+    description: string
     lead: string
+    offers: string[]
     indexLabel: string
     indexTitle: string
     contact: string
-    seeGuarantees: string
-    guaranteesId: string
+    promises: { name: string; text: string }[]
   }
   tableOfContents: IndexEntry[]
 }

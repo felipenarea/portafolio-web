@@ -209,9 +209,9 @@ export const es = {
     services: {
       label: 'Servicios',
       title: '¿Cómo puedo ayudarte?',
-      text: 'Un proyecto por etapas, desde la idea hasta el seguimiento.',
+      text: 'Un proyecto por etapas, desde la idea hasta la entrega.',
       link: 'Ver servicios',
-      figure: '180 días',
+      figure: '90 días',
       figureLabel: 'de garantía desde la entrega',
     },
   },

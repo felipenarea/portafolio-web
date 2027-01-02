@@ -1,44 +1,67 @@
 export const meta = {
-  pageTitle: 'Software a medida e IA para pymes | Felipe Narea',
-  title: '¿En qué puedo ayudarte?',
-  lead: 'Como consultor informático, analizo tu problema, diseño una solución y la construyo. El primer paso no tiene costo.',
+  pageTitle: 'Software a medida e IA para empresas en Chile | Felipe Narea',
+  title: 'Tu idea, convertida en software que funciona',
+  // Lo que muestra Google bajo el título.
+  description: 'Consultor informático independiente en Santiago de Chile. Desarrollo software a medida, automatizo procesos con IA e integro sistemas. Primera conversación gratis.',
+  lead: 'Soy consultor informático independiente en Chile. Desarrollo software a medida, automatizo procesos con IA e integro tus sistemas, sin que tengas que contratar un equipo de TI.',
   indexLabel: 'Partes de Servicios',
   indexTitle: 'En esta página',
-  contact: 'Cuéntame tu proyecto',
-  seeGuarantees: 'Ver garantías',
-  guaranteesId: 'garantías',
+  contact: 'Cuéntame tu idea',
+  // Solo para los datos estructurados: no se ve en la página.
+  offers: ['Desarrollo de software a medida', 'Automatización de procesos con inteligencia artificial', 'Integración de sistemas ERP, CRM y tienda en línea', 'Revisión y documentación de sistemas existentes'],
+  promises: [
+    { name: 'Primera conversación gratis', text: 'Una hora y un resumen escrito, sin compromiso.' },
+    { name: 'Precio cerrado', text: 'Lo conoces antes de empezar cada etapa.' },
+    { name: '90 días de garantía', text: 'Corrijo sin costo lo que no funcione como acordamos.' },
+    { name: 'Respuesta en 24 horas', text: 'Te contesto yo, que también lo construyo.' },
+  ],
 }
 
-## Las etapas
+## ¿Qué quieres resolver?
 
-Puedes detenerte al final de cualquiera, y quedarte con lo entregado.
+<ResponsiveTable
+  caption="De tu problema a la solución"
+  head={['Si hoy te pasa esto', 'Esto puedo hacer']}
+  rows={[
+    ['«Mi equipo pierde horas en tareas repetitivas»', 'Aplico inteligencia artificial o automatizo el proceso, y medimos cuánto mejora.'],
+    ['«Tengo una gran idea y no sé por dónde partir»', 'La convertimos en una primera versión que puedas probar y mostrar.'],
+    ['«Todo depende de un Excel»', 'Desarrollo un sistema web a medida que lo reemplaza.'],
+    ['«Mis sistemas no se hablan»', 'Integro tu ERP, CRM y tienda en línea para no copiar datos a mano.'],
+    ['«Nadie entiende el sistema que usamos»', 'Lo reviso, lo documento y te propongo cómo seguir.'],
+  ]}
+/>
+
+¿No está en la lista? [Cuéntamelo igual](/es/contacto/?motivo=project).
+
+## ¿Por qué trabajar conmigo?
+
+**Entiendo tu negocio antes de programar.** Aprendo tus reglas y te hablo sin tecnicismos.
+
+**Te recomiendo lo que sirve, no lo que está de moda.** Si no necesitas IA, te lo digo.
+
+**Tú mantienes el control.** Pruebas cada avance y decides si seguimos.
+
+Mira lo que he construido en [Proyectos](/es/proyectos/) y dónde he trabajado en [Trayectoria](/es/trayectoria/).
+
+## ¿Cómo empezamos?
 
 <Steps
   labels={{ receives: 'Recibes', price: 'Costo' }}
   items={[
-    { title: 'Preproyecto', text: 'Conversamos sobre el problema y te digo si puedo ayudarte.', receives: 'Un resumen con el alcance y las dudas por resolver', price: 'Gratis' },
-    { title: 'Análisis', text: 'Reviso el proceso, las personas y los sistemas que participan.', receives: 'Requisitos, riesgos y prioridades' },
-    { title: 'Propuesta de solución', text: 'Comparo alternativas y explico lo que se gana y se pierde con cada una.', receives: 'Diseño, plazos y presupuesto' },
-    { title: 'Desarrollo', text: 'Construyo por partes que puedas probar.', receives: 'Software con pruebas y documentación' },
-    { title: 'Seguimiento', text: 'Reviso cómo funciona con uso real, y lo ajusto.', receives: 'Correcciones y mejoras acordadas' },
+    { title: 'Conversamos', text: 'Me cuentas qué necesitas.', receives: 'Un resumen con el alcance', price: 'Gratis' },
+    { title: 'Te propongo una solución', text: 'Comparamos alternativas.', receives: 'Un plan con etapas, plazos y precio' },
+    { title: 'La construyo por partes', text: 'Ves resultados desde la primera etapa.', receives: 'Software probado, documentado y tuyo una vez pagado' },
   ]}
 />
 
-Para saber cuánto cuesta tu proyecto, escríbeme.
+## ¿Cuánto cuesta un software?
 
-## Qué es gratis, y hasta dónde
+Depende de lo que quieras lograr. Escríbeme y, después de conversar, tendrás un precio cerrado por etapa. Cada una parte con un anticipo y el resto se paga según el avance. Los cambios menores van incluidos, y si me atraso, el precio no sube.
 
-El preproyecto es una conversación de una hora y un resumen escrito. No te obliga a contratar, y no incluye diseño detallado ni código. Tomo hasta cuatro al mes.
+## Antes de escribirme
 
-## Garantías
-
-<ResponsiveTable
-  caption="Qué queda por escrito antes de empezar"
-  head={['Tema', 'Compromiso']}
-  rows={[
-    ['Errores', 'Durante 180 días desde la entrega, corrijo sin costo lo que no funcione como se acordó'],
-    ['Cambios', 'Lo que no estaba en el acuerdo se cotiza aparte, antes de hacerlo'],
-    ['Propiedad', 'El código es tuyo cuando está pagado. Puedo reutilizar piezas genéricas que no contengan nada de tu negocio'],
-    ['Confidencialidad', 'No publico tu caso sin tu permiso'],
-  ]}
-/>
+- **Si decides parar:** pagas solo las etapas que aceptaste.
+- **Cambios:** si uno modifica el alcance, te digo cuánto cuesta antes de hacerlo.
+- **Código:** puedo reutilizar piezas genéricas que no contengan nada de tu negocio.
+- **Confidencialidad:** no publico tu caso sin tu permiso.
+- **No tomo:** proyectos del área de la salud, soporte de computadores ni urgencias 24/7.
