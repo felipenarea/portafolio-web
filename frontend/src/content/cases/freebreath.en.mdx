@@ -15,28 +15,36 @@ export const meta = {
 
 Taking a patient off mechanical ventilation is a risky decision. FreeBreath aimed to support the medical team with a prediction of the extubation outcome, without replacing their judgement.
 
+The project started from a master's thesis that proposed an SVM classifier to predict whether an extubation would succeed. Its author took part as the client.
+
+<img src="/images/casos/freebreath-logo.png" alt="FreeBreath logo" width={800} height={800} loading="lazy" className="mx-auto mt-6 size-48 rounded-sm border bg-white" />
+
 ## My role
 
 I was a backend developer on the development of the SVM, the model that gives the prediction. The project was built by Kelludan, a team of six.
 
+The model took six physiological variables from the patient and answered success or failure. It was served as an API with FastAPI.
+
 ## Constraints
 
-It is a university prototype: it is not meant for clinical use.
+It is a university prototype: it is not meant for clinical use. The system supports the decision, but the medical team decides whether to extubate.
 
-[PENDING: data, deadline and other constraints]
+The model was trained on a very small database, and getting more real data was not guaranteed. The team worked in sprints during 2022, alongside other courses and jobs.
 
 ## The hard decision
 
-[PENDING: the hardest decision, the options and why one was chosen]
+The hard part was planning how to scale the system and how to get the highest possible accuracy out of the results. When health is involved, the prediction has to be as accurate as possible, and guaranteeing that is the most difficult thing.
 
 ## What went wrong
 
-[PENDING: what went wrong and how it showed]
+Testing had no method. It showed at integration: functions that worked in their own Git branch failed once merged, and had to be fixed before going to production. The team proposed more frequent pull requests and automated tests.
+
+The first online MongoDB database was attacked, with money demanded to give the information back. It was a test database, with no real data. It was replaced by a service with no public access.
 
 ## Result
 
-It was presented at the 30th USM Software Fair, in 2022. Its predictions reached 93% accuracy. [Read the USM article (in Spanish)](https://usm.cl/noticias/crean-aplicacion-web-que-apoya-a-equipos-medicos-en-decision-de-extubar-a-pacientes/).
+It was presented at the 30th USM Software Fair, in 2022. Besides predicting, the application followed up on patients. Its predictions reached 93% accuracy. [Read the USM article (in Spanish)](https://usm.cl/noticias/crean-aplicacion-web-que-apoya-a-equipos-medicos-en-decision-de-extubar-a-pacientes/).
 
 ## What I would change today
 
-[PENDING: what I would change today]
+I would look for public databases from different sources and make them compatible, to train the SVM on them. In health, 93% accuracy seems unacceptable to me for a production environment.

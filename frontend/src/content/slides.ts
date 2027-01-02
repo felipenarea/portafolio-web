@@ -11,7 +11,7 @@ export type Slide = {
 
 const all: Slide[] = [
   { page: 'buildingCodeCase' },
-  { page: 'projects' },
+  { page: 'siteCase' },
   { page: 'experience' },
   { page: 'services' },
 ]

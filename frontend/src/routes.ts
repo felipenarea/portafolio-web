@@ -11,6 +11,7 @@ const files: Partial<Record<PageId, string>> = {
   howIWork: 'routes/how-i-work.tsx',
   buildingCodeCase: 'routes/case.tsx',
   freebreathCase: 'routes/case.tsx',
+  siteCase: 'routes/case.tsx',
   contact: 'routes/contact.tsx',
   services: 'routes/services.tsx',
   privacy: 'routes/legal.tsx',
