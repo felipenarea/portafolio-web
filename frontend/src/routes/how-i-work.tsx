@@ -2,6 +2,7 @@ import type { MDXComponents } from 'mdx/types'
 import { useLocation } from 'react-router'
 import ContactBand from '../components/ContactBand.tsx'
 import PageIndex from '../components/PageIndex.tsx'
+import Quote from '../components/Quote.tsx'
 import Seo from '../components/Seo.tsx'
 import Steps from '../components/Steps.tsx'
 import { method } from '../content/method/method.ts'
@@ -12,13 +13,7 @@ const mdxStyles: MDXComponents = {
   Steps,
   h2: (props) => <h2 className="mt-16 mb-4 scroll-mt-24 first:mt-0" {...props} />,
   p: (props) => <p className="mt-4 text-reading" {...props} />,
-  // La cita va en la letra de los títulos y su autor, el último párrafo, en texto secundario.
-  blockquote: (props) => (
-    <blockquote
-      className="mt-6 border-l-4 border-label-accent pl-6 font-serif [&>p:first-child]:mt-0 [&>p:last-child]:mt-2 [&>p:last-child]:font-sans [&>p:last-child]:text-base [&>p:last-child]:text-muted-foreground"
-      {...props}
-    />
-  ),
+  blockquote: Quote,
 }
 
 export default function HowIWork() {
