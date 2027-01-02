@@ -4,7 +4,7 @@ import type { Lang } from '../../lib/urls.ts'
 
 type MethodFile = {
   default: MDXContent
-  meta: { title: string; lead: string; indexLabel: string; indexTitle: string }
+  meta: { pageTitle: string; title: string; lead: string; indexLabel: string; indexTitle: string }
   tableOfContents: IndexEntry[]
 }
 

@@ -39,7 +39,7 @@ El objetivo cambió: el sitio se dirige primero a empresas con equipo de desarro
 | D27 | Easter egg: qué se puede atacar | (Reemplazada por D43) El sitio real, con reglas, y un reto oculto con datos falsos | Solo un reto aislado, o un servicio vulnerable aparte | Permite recibir errores verdaderos sin exponer a quienes escribieron |
 | D28 | Reporte de fallos | (Reemplazada por D43) `security.txt`, correo y página de reglas | El formulario de contacto, o issues en GitHub | El reporte es privado y no cambia la base de datos |
 | D29 | Cuándo sale el easter egg | (Reemplazada por D43) Sprint 3 | Sprint 2, o solo en el backlog | Primero se comprueba que el sitio aguanta y que un respaldo se restaura |
-| D30 | Piezas parecidas | Se unen las que comparten estructura: `Row`, `Steps` y `ResponsiveTable` | Un componente por cada uso | Un cambio se hace una sola vez |
+| D30 | Piezas parecidas | Se unen las que comparten estructura: `Row`, `Steps` y `ResponsiveTable`. `Row` se retiró con D79 | Un componente por cada uso | Un cambio se hace una sola vez |
 | D31 | Estándares de diseño | Base de datos en Notion, con plantillas por parte y relación con cada proyecto | Una página por proyecto | Mantener la consistencia entre proyectos |
 | D32 | Estimación del tiempo | Horas por tarea, con un margen de 25 % o más. El requisito suma sus tareas | Estimar cada requisito | Dejar tiempo para problemas no previstos |
 | D33 | Diseño en el repositorio. **Reemplazada por D34** | Copia del HTML con textos de ejemplo | Copia completa, con los borradores reales | Lo que Git publica una vez queda en el historial |
@@ -87,6 +87,8 @@ El objetivo cambió: el sitio se dirige primero a empresas con equipo de desarro
 | D75 | Cuántas tareas pueden estar en curso | Sin máximo | Máximo de dos tareas a la vez | La regla "es anticuada" |
 | D76 | El CV coincide con Trayectoria. **Reemplaza D63** | Los dos CV usan los cargos, logros y tecnologías de la página. Las tecnologías de uso académico o de microproyectos se muestran con ese nivel | Publicar el CV como lo usaba el autor | "para coincidir lo que dice trayectoria" |
 | D77 | Voz de Trayectoria y del CV | Tercera persona del singular, formal y en presente, también en los empleos terminados | Primera persona en pasado, o pasado en los empleos terminados | "como estaba el CV original" |
+| D78 | Cómo trabajo responde preguntas e incluye una recomendación. **Complementa D57** | El método en cinco pasos y nueve preguntas con respuestas breves, sin tablas. Una frase de una carta de recomendación, publicada con permiso | Conservar los temas y mejorar la redacción, o separar empresas y clientes independientes | "respuestas cortas o textos directos a responder dudas comunes" |
+| D79 | Sobre mí es un relato personal. **Complementa D56** | Abre con "Qué me mueve" y "Hacia dónde voy", y sigue en primera persona. De la familia solo se cuenta la influencia profesional de su padre, con una cita suya. Lleva el índice lateral de las páginas largas, y se retira `Row`, que quedó sin uso | Conservar cinco bloques de datos, o usar los títulos "Misión" y "Visión" | "quiero algo bien construido" y "vela por ser genuino" |
 
 ## Patrones
 
