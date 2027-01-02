@@ -15,28 +15,36 @@ export const meta = {
 
 Retirar la ventilación mecánica a un paciente es una decisión de riesgo. FreeBreath buscaba apoyar al equipo médico con una predicción del resultado de la extubación, sin reemplazar su criterio.
 
+El proyecto partió de una tesis de magíster que proponía un clasificador SVM para predecir si la extubación tendría éxito. Su autor participó como cliente.
+
+<img src="/images/casos/freebreath-logo.png" alt="Logo de FreeBreath" width={800} height={800} loading="lazy" className="mx-auto mt-6 size-48 rounded-sm border bg-white" />
+
 ## Mi rol
 
 Fui desarrollador backend en el desarrollo del SVM, el modelo que entrega la predicción. El proyecto lo hizo Kelludan, un equipo de seis personas.
 
+El modelo recibía seis variables fisiológicas del paciente y respondía éxito o fracaso. Se publicaba como una API con FastAPI.
+
 ## Restricciones
 
-Es un prototipo universitario: no está pensado para uso clínico.
+Es un prototipo universitario: no está pensado para uso clínico. El sistema apoya la decisión, pero extubar lo decide el equipo médico.
 
-[PENDIENTE: datos, plazo y otras restricciones]
+El modelo se entrenaba con una base de datos muy pequeña, y conseguir más datos reales no estaba asegurado. El equipo avanzó por sprints durante 2022, junto a otros ramos y trabajos.
 
 ## La decisión difícil
 
-[PENDIENTE: la decisión más difícil, las opciones y por qué se eligió una]
+Lo difícil fue planificar cómo escalar el sistema y cómo obtener de los resultados la máxima precisión posible. Cuando se trata de salud, la predicción tiene que ser lo más exacta posible, y garantizarlo es lo más difícil.
 
 ## Lo que salió mal
 
-[PENDIENTE: qué salió mal y cómo se notó]
+Las pruebas no tenían un método. Se notó al integrar: funciones que servían en su propia rama de Git fallaban al juntarlas, y hubo que corregirlas antes de pasar a producción. El equipo propuso pull requests más frecuentes y pruebas automáticas.
+
+La primera base de datos MongoDB en línea fue atacada y pedían dinero por devolver la información. Era una base de prueba, sin datos reales. Se reemplazó por un servicio sin acceso público.
 
 ## Resultado
 
-Se presentó en la 30ª Feria de Software USM, en 2022. Las predicciones alcanzaron un 93 % de precisión. [Leer la nota de la USM](https://usm.cl/noticias/crean-aplicacion-web-que-apoya-a-equipos-medicos-en-decision-de-extubar-a-pacientes/).
+Se presentó en la 30ª Feria de Software USM, en 2022. Además de predecir, la aplicación hacía seguimiento de los pacientes. Las predicciones alcanzaron un 93 % de precisión. [Leer la nota de la USM](https://usm.cl/noticias/crean-aplicacion-web-que-apoya-a-equipos-medicos-en-decision-de-extubar-a-pacientes/).
 
 ## Qué haría distinto hoy
 
-[PENDIENTE: qué cambiaría hoy]
+Buscaría bases de datos públicas y de distintos orígenes, y las compatibilizaría para entrenar el SVM con ellas. En salud, un 93 % de precisión me parece inaceptable para un entorno productivo.

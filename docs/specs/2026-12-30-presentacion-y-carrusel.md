@@ -35,7 +35,7 @@ La lista de tarjetas vive en `frontend/src/content/`. Cada tarjeta declara:
 | `page` | Sí | Identificador de una página de `lib/urls.ts`, de donde sale la dirección |
 | `label`, `title`, `text`, `link` | Sí, en los dos idiomas | Textos de la tarjeta |
 | `draft` | No | La página aún no tiene contenido: la tarjeta solo se ve en desarrollo |
-| `figure`, `figureLabel` | No, van con los textos porque cambian con el idioma | Cifra destacada con el degradado, como "8 de 8" del caso principal |
+| `figure`, `figureLabel` | No, van con los textos porque cambian con el idioma | Cifra destacada con el degradado, como "4 normas" del caso principal |
 
 Si falta un texto en un idioma, la compilación falla.
 

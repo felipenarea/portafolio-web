@@ -1,15 +1,15 @@
 export const meta = {
   page: 'buildingCodeCase',
   teaser: 'Un lenguaje en español para escribir normas, y un motor que las revisa. Acertó si cada proyecto cumplía o no. En dos no mostró todos los elementos culpables.',
-  figure: '8 de 8',
-  figureLabel: 'proyectos de prueba',
+  figure: '4 normas',
+  figureLabel: 'de construcción que el computador revisa en un modelo 3D',
   label: 'Caso principal',
   title: '¿Y si una norma de construcción se pudiera ejecutar?',
   summary: 'Un lenguaje en español para escribir normas de construcción, y un motor que las revisa sobre el modelo 3D de una vivienda.',
   context: 'Trabajo de título, USM',
   year: '2024',
   role: 'Todo el desarrollo',
-  technologies: ['python', 'ifcopenshell', 'numpy', 'matplotlib'],
+  technologies: ['python', 'ifcopenshell', 'numpy', 'plotly'],
 }
 
 {/* Borrador tomado del diseño en HTML. Edítalo aquí. */}
@@ -19,11 +19,11 @@ export const meta = {
 Las direcciones de obras revisan los planos a mano, y los criterios varían entre quienes revisan. En los proyectos más complejos, la aprobación puede tardar de 10 a 12 meses.
 
 <Figure
-  src="/images/casos/plano-con-marcas-de-revision.svg"
-  width={1600}
-  height={900}
-  alt="Plano de una vivienda visto desde arriba, con un muro encerrado en un círculo rojo y una línea de deslinde discontinua"
-  caption="Imagen de prueba: así se marca a mano una observación sobre un plano."
+  src="/images/casos/motor-altura-maxima.png"
+  width={739}
+  height={458}
+  alt="Modelo 3D de una vivienda de tres pisos: los dos primeros en violeta y el tercero resaltado en verde amarillento"
+  caption="Salida del motor en un proyecto de prueba: el tercer piso, resaltado, llega a 7,95 m y pasa el máximo de 7 m."
 />
 
 ## Mi rol
@@ -41,9 +41,9 @@ El alcance fue de viviendas menores, en formato IFC 4, y cuatro reglas: altura m
 | Opción | A favor | En contra |
 | --- | --- | --- |
 | Un lenguaje propio en español (elegida) | La norma se escribe sin saber programar | El resultado depende de que alguien la traduzca bien |
-| Reglas escritas en Python | [PENDIENTE: ventaja] | [PENDIENTE: desventaja] |
+| Reglas escritas en Python | No hay que construir ni mantener un intérprete propio | Cambiar una norma exige saber programar |
 
-[PENDIENTE: por qué un lenguaje propio]
+Elegí un lenguaje propio para que quien conoce la norma pueda escribirla y corregirla sin saber programar. Cuando la norma cambia, se edita un archivo de texto y el motor queda igual.
 
 ```reglas title="Regla de distanciamiento"
 REGLA:
@@ -83,6 +83,6 @@ Es un prototipo académico: lo evaluó una sola persona y no se usó en una muni
 
 ## Qué haría distinto hoy
 
-[PENDIENTE: cómo leería las reglas hoy]
+Planificaría antes la arquitectura de los objetos y su herencia, con clases abstractas y constructores.
 
-[PENDIENTE: qué habría cambiado con Git]
+Usaría un motor gráfico 3D, como Unity, para facilitar el análisis. Aun así, dibujar la geometría vector por vector y coordenada por coordenada fue ilustrativo e interesante.

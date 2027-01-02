@@ -42,11 +42,15 @@ export default function CasePage() {
     <article data-reading>
       <Seo title={meta.title} description={meta.summary} type="article" />
 
-      <header className="veil mx-auto max-w-reading py-6 md:py-10 min-[1200px]:net-header">
-        <p className="font-semibold text-label-accent">{meta.label}</p>
-        <h1 className="mt-2 max-w-[15em]">{meta.title}</h1>
-        <p className="mt-4 max-w-reading text-reading">{meta.summary}</p>
-        <dl className="mt-10 grid grid-cols-2 gap-6 border-y py-6 md:grid-cols-4">
+      <header className="veil mx-auto max-w-reading py-6 md:py-10 min-[1200px]:pt-0">
+        {/* Solo el título y el resumen van dentro de la red. Su línea inferior pasa
+            a una altura fija, así que la ficha empieza debajo, mida lo que mida. */}
+        <div className="min-[1200px]:net-header">
+          <p className="font-semibold text-label-accent">{meta.label}</p>
+          <h1 className="mt-2 max-w-[15em]">{meta.title}</h1>
+          <p className="mt-4 max-w-reading text-reading">{meta.summary}</p>
+        </div>
+        <dl className="mt-10 grid grid-cols-2 gap-6 border-y py-6 md:grid-cols-4 min-[1200px]:mt-0">
           {(['context', 'year', 'role', 'technologies'] as const).map((fact) => (
             <div key={fact}>
               <dt className="text-muted-foreground">{caseFacts[fact]}</dt>

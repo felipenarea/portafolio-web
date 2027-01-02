@@ -56,7 +56,8 @@ export default function Root() {
       <main id="content" tabIndex={-1} className="relative overflow-x-clip">
         {/* Está fuera de la página para que no se vuelva a construir al navegar. */}
         {!withoutNetwork.includes(pageFromUrl(pathname)) && (
-          <div className="absolute inset-x-0 top-0 h-120">
+          // Es solo dibujo: sin pointer-events-none se queda con los clics de lo que tapa.
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-120">
             <NetworkBackground />
           </div>
         )}

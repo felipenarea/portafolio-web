@@ -1,15 +1,15 @@
 export const meta = {
   page: 'buildingCodeCase',
   teaser: 'A language in Spanish for writing building rules, and an engine that checks them. It got right whether each project complied. In two it did not show every offending element.',
-  figure: '8 of 8',
-  figureLabel: 'test projects',
+  figure: '4 rules',
+  figureLabel: 'from the building code, checked by computer on a 3D model',
   label: 'Main case',
   title: 'What if a building code could be executed?',
   summary: 'A language in Spanish for writing building rules, and an engine that checks them on the 3D model of a house.',
   context: 'Degree thesis, USM',
   year: '2024',
   role: 'All the development',
-  technologies: ['python', 'ifcopenshell', 'numpy', 'matplotlib'],
+  technologies: ['python', 'ifcopenshell', 'numpy', 'plotly'],
 }
 
 {/* Draft taken from the HTML design. Edit it here. */}
@@ -19,11 +19,11 @@ export const meta = {
 Municipal building departments review plans by hand, and the criteria vary between reviewers. In the most complex projects, approval can take 10 to 12 months.
 
 <Figure
-  src="/images/casos/plano-con-marcas-de-revision.svg"
-  width={1600}
-  height={900}
-  alt="Top view of a house plan, with one wall circled in red and a dashed boundary line"
-  caption="Placeholder image: how an observation is marked by hand on a plan."
+  src="/images/casos/motor-altura-maxima.png"
+  width={739}
+  height={458}
+  alt="3D model of a three-storey house: the first two floors in violet and the third one highlighted in yellowish green"
+  caption="Engine output on a test project: the highlighted third floor reaches 7.95 m, above the 7 m maximum."
 />
 
 ## My role
@@ -41,9 +41,9 @@ How do you write a rule so that a machine can check it and a person can understa
 | Option | In favour | Against |
 | --- | --- | --- |
 | A custom language in Spanish (chosen) | The rule is written without knowing how to program | The result depends on someone translating it well |
-| Rules written in Python | [PENDING: advantage] | [PENDING: disadvantage] |
+| Rules written in Python | No interpreter of my own to build or maintain | Changing a rule requires knowing how to program |
 
-[PENDING: why a custom language]
+I chose a custom language so that someone who knows the regulation can write and fix a rule without knowing how to program. When the regulation changes, a text file is edited and the engine stays the same.
 
 ```reglas title="Side setback rule"
 REGLA:
@@ -83,6 +83,6 @@ It is an academic prototype: a single person assessed it, and no municipality us
 
 ## What I would change today
 
-[PENDING: how I would read the rules today]
+I would plan the object architecture and its inheritance first, with abstract classes and constructors.
 
-[PENDING: what Git would have changed]
+I would use a 3D graphics engine, such as Unity, to make the analysis easier. Even so, drawing the geometry vector by vector and coordinate by coordinate was instructive and interesting.

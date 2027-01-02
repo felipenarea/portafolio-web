@@ -53,8 +53,8 @@ const entries = {
       en: 'The geometric calculations on the model’s elements.',
     },
   },
-  matplotlib: {
-    name: 'Matplotlib',
+  plotly: {
+    name: 'Plotly',
     logo: 'python',
     area: { es: 'Visualización', en: 'Visualisation' },
     summary: {
@@ -66,8 +66,29 @@ const entries = {
     name: 'React',
     logo: 'react',
     area: { es: 'Frontend', en: 'Frontend' },
-    summary: pendingSummary,
+    summary: {
+      es: 'Las páginas de este sitio, generadas al compilar.',
+      en: 'The pages of this site, generated at build time.',
+    },
     level: { es: 'Lo estoy aprendiendo', en: 'I am learning it' },
+  },
+  typescript: {
+    name: 'TypeScript',
+    logo: 'typescript',
+    area: languageArea,
+    summary: {
+      es: 'El código de este sitio, con los textos de cada idioma revisados al compilar.',
+      en: 'The code of this site, with each language’s texts checked at build time.',
+    },
+  },
+  tailwind: {
+    name: 'Tailwind CSS',
+    logo: 'tailwind',
+    area: { es: 'Estilos', en: 'Styling' },
+    summary: {
+      es: 'Los estilos de este sitio, con los colores y medidas definidos en un solo archivo.',
+      en: 'The styles of this site, with colours and sizes defined in a single file.',
+    },
   },
   go: {
     name: 'Go',

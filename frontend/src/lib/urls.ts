@@ -8,6 +8,7 @@ export const pageUrls = {
   projects: { es: 'proyectos', en: 'projects' },
   buildingCodeCase: { es: 'proyectos/lenguaje-de-normas', en: 'projects/building-code-language' },
   freebreathCase: { es: 'proyectos/freebreath', en: 'projects/freebreath' },
+  siteCase: { es: 'proyectos/este-sitio', en: 'projects/this-site' },
   stack: { es: 'stack', en: 'stack' },
   experience: { es: 'trayectoria', en: 'experience' },
   howIWork: { es: 'como-trabajo', en: 'how-i-work' },
