@@ -50,7 +50,7 @@ Cada sprint termina con su trabajo de computador y de teléfono. El detalle de t
 | Stack | Tarjetas con buscador. Cada una se abre y muestra un resumen y enlaces a sus proyectos. El nivel de uso es opcional |
 | Trayectoria | Empleadores, estudios, certificaciones y CV descargable |
 | Cómo trabajo | Método, equipos multidisciplinarios, errores y emergencias |
-| Servicios | Etapas, desde el preproyecto gratuito hasta el seguimiento, garantías y el caso que respalda. Sin cobros (D25) |
+| Servicios | Compromisos, problemas y soluciones, tres pasos desde la conversación gratuita, cómo se cobra sin cifras y restricciones al final (D25, D80) |
 | Sobre mí | Historia, ubicación y aspiraciones |
 | Contacto | Formulario clasificado por motivo |
 | Privacidad | Datos, plazos y derechos |
