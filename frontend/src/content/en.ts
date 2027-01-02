@@ -209,9 +209,9 @@ export const en: typeof es = {
     services: {
       label: 'Services',
       title: 'How can I help you?',
-      text: 'A project in stages, from the idea to the follow-up.',
+      text: 'A project in stages, from the idea to the delivery.',
       link: 'See services',
-      figure: '180 days',
+      figure: '90 days',
       figureLabel: 'of warranty from delivery',
     },
   },
